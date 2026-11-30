@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trans Light | Courses</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: linear-gradient(135deg, #0a1e3a 0%, #1a3a5c 100%); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #0f2d52;
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #00d9ff;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    
+    /* Navigation Highlight */
+    .highlight-nav {
+      background: var(--accent-teal) !important;
+      color: white !important;
+      border-radius: 50px;
+      padding: 10px 15px;
+    }
+    .highlight-nav:hover {
+      background: #008f7a !important;
+    }
+    .nav-links a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.97);
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+      border-radius: 0 0 1rem 1rem;
+    }
+    
+    /* COURSES HERO SECTION */
+    .courses-hero {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 1.2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      margin: 2rem;
+      padding: 2.5rem 1rem 1.5rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      .courses-hero {
+        margin: 2rem 1rem;
+      }
+    }
+    .courses-hero img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,198,255,0.08);
+      border-radius: 50%;
+    }
+    .courses-hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--accent-teal) 30%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    .courses-hero p {
+      font-size: 1.2rem;
+      color: #b0c4d4;
+      margin-bottom: 1.2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .courses-hero span {
+      font-weight: 900;
+    }
+    
+    /* COURSES LIST SECTION */
+    .courses-list {
+      padding: 40px 20px;
+      background: transparent;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+    .course-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 1.2rem;
+      box-shadow: var(--shadow);
+      padding: 2rem 1.2rem 2.5rem 1.2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      width: 270px;
+      min-width: 220px;
+      max-width: 320px;
+      flex: 1;
+    }
+    .course-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0,198,255,0.12);
+    }
+    .course-item i {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+    }
+    .course-item h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-blue);
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .course-item p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: #b0c4d4;
+      min-height: 48px;
+    }
+    
+    /* BUTTON STYLES */
+    .cta-button {
+      margin-top: 1rem;
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 0.8rem 0;
+      border-radius: 2rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: #fff;
+      border: none;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(0,198,255,0.09);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+    .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      transform: translateY(-3px) scale(1.04);
+    }
+    
+    /* FOOTER */
+    .footer {
+      margin-top: 2rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 0;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.3);
+      padding-top: 20px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      margin-bottom: 0.3rem;
+      font-size: 1.8rem;
+      color: var(--primary-blue);
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: #b0c4d4;
+    }
+    .footer-contact p {
+      margin: 0.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #b0c4d4;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+    .footer-socials a {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      padding: 1rem 0 0 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #b0c4d4;
+    }
+    
+    body.dark-mode {
+      background: linear-gradient(135deg, #0a1e3a 0%, #1a3a5c 100%);
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    body.dark-mode .courses-hero {
+      background: var(--glass-bg);
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .courses-hero h1 {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .courses-hero p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .course-item {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+    body.dark-mode .course-item:hover {
+      box-shadow: 0 8px 24px rgba(0,198,255,0.15);
+    }
+    body.dark-mode .course-item i {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .course-item h2 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .course-item p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .cta-button {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+    }
+    body.dark-mode .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+    }
+    body.dark-mode .footer {
+      background: var(--glass-bg);
+      box-shadow: 0 -2px 12px rgba(0,198,255,0.07);
+    }
+    body.dark-mode .footer-brand h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-brand p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .footer-bottom {
+      color: #b0c4d4;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 900px) {
+      .courses-list { 
+        gap: 1rem; 
+        padding: 40px 10px;
+      }
+      .course-item { 
+        width: 90vw; 
+        max-width: 350px; 
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      .courses-hero h1 { 
+        font-size: 1.8rem; 
+      }
+      .courses-hero p {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .courses-hero h1 { 
+        font-size: 1.5rem; 
+      }
+      .courses-list { 
+        flex-direction: column; 
+        align-items: center; 
+      }
+      .course-item {
+        width: 90%;
+        max-width: none;
+      }
+      .footer-content {
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .courses-hero {
+        margin: 1rem;
+        padding: 2rem 0.5rem 1rem 0.5rem;
+      }
+      .courses-hero h1 {
+        font-size: 1.3rem;
+      }
+      .course-item {
+        padding: 1.5rem 1rem 2rem 1rem;
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus,
+    .cta-button:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+ <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html" class="active"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="courses-hero">
+    <img src="crosslightlogo.png" alt="Cross Light Logo">
+    <h1>Our Training <span>Courses</span></h1>
+    <p>
+      Boost your skills with our <span style="color:var(--accent-teal);font-weight:600;">online programs</span> and <span style="color:var(--primary-blue);font-weight:600;">global certifications</span>.
+    </p>
+  </section>
+
+  <!-- COURSES LIST -->
+  <section class="courses-list">
+    <div class="course-item">
+      <i class="fas fa-book-open"></i>
+      <h2>HR Basics</h2>
+      <p>Intro to global HR practices.</p>
+      <a href="course-enrollment.html" class="cta-button">Enroll</a>
+    </div>
+    <div class="course-item">
+      <i class="fas fa-certificate"></i>
+      <h2>Advanced Recruitment</h2>
+      <p>Strategies for international hiring.</p>
+      <a href="course-enrollment.html" class="cta-button">Enroll</a>
+    </div>
+    <div class="course-item">
+      <i class="fas fa-users"></i>
+      <h2>Leadership & Development</h2>
+      <p>Build high-performing remote teams.</p>
+      <a href="course-enrollment.html" class="cta-button">Enroll</a>
+    </div>
+    <div class="course-item">
+      <i class="fas fa-shield-alt"></i>
+      <h2>Digital HR Security</h2>
+      <p>Protect data in global operations.</p>
+      <a href="course-enrollment.html" class="cta-button">Enroll</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+  
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>

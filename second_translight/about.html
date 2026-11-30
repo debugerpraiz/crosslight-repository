@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Light | About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    .nav-links a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* ABOUT HERO SECTION */
+    .about-hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 40px 0 30px 0;
+      overflow: hidden;
+    }
+    .about-hero .hero-bg-animated {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 60% 40%, var(--accent-teal) 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, var(--primary-blue) 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: heroBGmove 12s linear infinite alternate;
+    }
+    @keyframes heroBGmove {
+      0% { background-position: 60% 40%, 30% 70%; }
+      100% { background-position: 70% 50%, 40% 80%; }
+    }
+    .about-hero .hero-map-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      z-index: 1;
+      pointer-events: none;
+      filter: grayscale(1) brightness(1.1) contrast(1.1);
+    }
+    .about-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem 1.5rem;
+      border-radius: 1.5rem;
+    }
+    .glass {
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(8px) saturate(1.2);
+      -webkit-backdrop-filter: blur(8px) saturate(1.2);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #232a36;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-img {
+      width: 80px;
+      height: auto;
+      transition: transform 0.3s ease;
+      margin-bottom: 0.5rem;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,198,255,0.08);
+    }
+    .logo-img:hover { transform: scale(1.1) rotate(5deg); }
+    .animated-logo {
+      animation: logoPop 1.2s cubic-bezier(.4,0,.6,1);
+    }
+    @keyframes logoPop {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .about-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 0.2rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .highlight {
+      color: var(--accent-teal);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent-teal) 30%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* COUNTERS */
+    .hero-counters {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0 1.2rem 0;
+      flex-wrap: wrap;
+    }
+    .counter-block {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 1.2rem 2rem;
+      text-align: center;
+      min-width: 120px;
+      transition: transform 0.2s;
+    }
+    .counter-block i {
+      font-size: 2rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+    .counter {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #222;
+      display: inline-block;
+      margin: 10px 0;
+    }
+    .counter-block p {
+      margin: 0.3rem 0 0 0;
+      color: #666;
+    }
+    .counter-block:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+    }
+    
+    /* ABOUT DETAILS SECTION */
+    .about-details {
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .about-details h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-blue);
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-details p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    
+    /* FEATURE GRID */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px 0;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: var(--glass-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      border: 1px solid var(--border-color);
+    }
+    .feature-card.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .feature-card:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+    .feature-card i {
+      font-size: 3rem;
+      color: var(--accent-teal);
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--primary-blue);
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .feature-card p {
+      color: #b0c4d4;
+      margin: 0;
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* FLOATING BUTTONS */
+    #backToTop, #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    }
+    #darkModeToggle {
+      left: 30px;
+      background: var(--primary-blue);
+    }
+    #backToTop.show, #backToTop:hover, #darkModeToggle:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    
+    /* LOGO INVERT FOR DARK MODE */
+    .invert-logo {
+      filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);
+      transition: filter 0.3s;
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.dark-mode .center-nav a {
+      color: var(--text-light);
+    }
+    body.dark-mode .center-nav a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    body.dark-mode .about-hero {
+      background: linear-gradient(135deg, var(--bg-dark), #1a202c);
+    }
+    body.dark-mode .about-hero .hero-bg-animated {
+      background: radial-gradient(circle at 60% 40%, var(--primary-blue) 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, var(--bg-dark) 0%, transparent 70%);
+    }
+    body.dark-mode .glass {
+      background: var(--glass-bg);
+      border: 1px solid rgba(0,198,255,0.13);
+      color: var(--text-light);
+    }
+    body.dark-mode .about-hero h1 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .tagline {
+      color: #b0c4d4;
+    }
+    body.dark-mode .highlight {
+      background: linear-gradient(90deg, var(--primary-blue) 30%, var(--accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .counter-block {
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    body.dark-mode .counter-block i {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .counter {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .counter-block p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .about-details h2 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .about-details p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .feature-card {
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    body.dark-mode .feature-card h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .feature-card p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer {
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    body.dark-mode .footer-brand p,
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: var(--primary-blue) !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      /* About Hero */
+      .about-hero {
+        min-height: 50vh;
+        padding: 30px 0 20px 0;
+      }
+      .about-content {
+        padding: 1.5rem 1rem 1rem 1rem;
+      }
+      .about-hero h1 {
+        font-size: 2rem;
+      }
+      .tagline {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+      
+      /* Counters */
+      .hero-counters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .counter-block {
+        min-width: 180px;
+        width: 80vw;
+      }
+      
+      /* About Details */
+      .about-details {
+        padding: 40px 15px;
+      }
+      .about-details h2 {
+        font-size: 2rem;
+      }
+      .about-details p {
+        font-size: 1.1rem;
+      }
+      
+      /* Feature Grid */
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 30px 0;
+      }
+      .feature-card {
+        padding: 25px 20px;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .footer-contact p {
+        justify-content: center;
+      }
+      
+      /* Floating Buttons */
+      #backToTop,
+      #darkModeToggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 1.2rem;
+      }
+      #backToTop {
+        right: 1.2rem;
+      }
+      #darkModeToggle {
+        left: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .about-hero h1 {
+        font-size: 1.8rem;
+      }
+      .logo-img {
+        width: 60px;
+      }
+      .counter {
+        font-size: 1.8rem;
+      }
+      .counter-block i {
+        font-size: 1.5rem;
+      }
+      .feature-card i {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .about-details {
+        padding: 30px 10px;
+      }
+      .about-details h2 {
+        font-size: 1.8rem;
+      }
+      .feature-card {
+        padding: 20px 15px;
+      }
+      .feature-card h3 {
+        font-size: 1.3rem;
+      }
+    }
+    
+    /* ANIMATIONS */
+    [data-aos] {
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    [data-aos].aos-animate {
+      opacity: 1;
+      transform: none;
+    }
+    [data-aos="fade-up"] {
+      transform: translateY(30px);
+    }
+    [data-aos="fade-in"] {
+      transform: none;
+    }
+    [data-aos="zoom-in"] {
+      transform: scale(0.9);
+    }
+    
+    /* ACCESSIBILITY */
+    button:focus,
+    a:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+ <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html" class="active"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ABOUT SECTION -->
+  <section class="about-hero">
+    <div class="hero-bg-animated"></div>
+    <img src="worldmap.webp" alt="World Map" class="hero-map-bg" loading="lazy" aria-hidden="true">
+    <div class="about-content glass" data-aos="fade-up">
+      <div class="brand">
+<img src="crosslightlogo.png" alt="Cross Light Logo" class="logo-img animated-logo" id="mainLogo" loading="lazy">
+        <h1>About <span class="highlight">Cross Light</span></h1>
+      </div>
+      <p class="tagline">We are a <span class="highlight">global HR platform</span> connecting talent worldwide since 2026, with secure, innovative solutions for recruitment, training, and more.</p>
+      <div class="hero-counters">
+        <div class="counter-block">
+          <i class="fas fa-globe"></i>
+          <span class="counter" data-target="50">0</span>+
+          <p>Countries</p>
+        </div>
+        <div class="counter-block">
+          <i class="fas fa-users"></i>
+          <span class="counter" data-target="1000000">0</span>+
+          <p>Professionals</p>
+        </div>
+        <div class="counter-block">
+          <i class="fas fa-lock"></i>
+          <span class="counter" data-target="100">0</span>%
+          <p>Platform Security</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-details" data-aos="fade-in">
+    <h2>Our Mission</h2>
+    <p>Empowering individuals and organizations through seamless international HR services.</p>
+    <div class="feature-grid">
+      <div class="feature-card" data-aos="zoom-in">
+        <i class="fas fa-globe"></i>
+        <h3>Global Reach</h3>
+        <p>Operating in 50+ countries.</p>
+      </div>
+      <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+        <i class="fas fa-users"></i>
+        <h3>Talent Network</h3>
+        <p>Millions of professionals connected.</p>
+      </div>
+      <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+        <i class="fas fa-lock"></i>
+        <h3>Secure Platform</h3>
+        <p>Top-tier encryption and anti-hacking measures.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+  <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  // Simple AOS-like animation
+  const aosElements = document.querySelectorAll('[data-aos]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('aos-animate');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  aosElements.forEach(el => observer.observe(el));
+
+  // Feature card animations
+  const featureCards = document.querySelectorAll('.feature-card');
+  const cardObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  featureCards.forEach(card => cardObserver.observe(card));
+
+  // Animated Counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.innerText = target;
+            clearInterval(timer);
+          } else {
+            counter.innerText = Math.ceil(count);
+          }
+        }, 20);
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  counters.forEach(counter => counterObserver.observe(counter));
+
+  // Back to Top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+  
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // Dark Mode
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const logoImg = document.getElementById('mainLogo');
+  
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      if (logoImg) logoImg.classList.add('invert-logo');
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      if (logoImg) logoImg.classList.remove('invert-logo');
+    }
+  }
+  
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+    setDarkMode(true);
+  } else {
+    setDarkMode(false);
+  }
+  
+  darkModeToggle.addEventListener('click', function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  });
+</script>
+
+</body>
+</html>

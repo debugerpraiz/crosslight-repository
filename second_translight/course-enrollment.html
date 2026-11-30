@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Light | Course Enrollment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* ENROLLMENT HERO SECTION */
+    .enrollment-hero {
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .enrollment-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 60% 40%, var(--accent-teal) 0%, transparent 60%);
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .enrollment-hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .enrollment-hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* ENROLLMENT FORM SECTION */
+    .enrollment-form-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .form-card {
+      background: var(--glass-bg);
+      border-radius: 1.2rem;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #b0c4d4;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(0, 255, 204, 0.2);
+      background: #2d2d2d;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    /* COURSE SELECTION */
+    .course-selection {
+      background: rgba(0, 255, 204, 0.05);
+      border: 1px solid rgba(0, 255, 204, 0.3);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .course-option {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .course-option:hover {
+      background: rgba(0, 255, 204, 0.1);
+    }
+    .course-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-teal);
+    }
+    .course-info h4 {
+      margin: 0 0 5px 0;
+      color: var(--primary-blue);
+      font-size: 1.1rem;
+    }
+    .course-info p {
+      margin: 0;
+      color: #b0c4d4;
+      font-size: 0.9rem;
+    }
+    
+    /* SUBMIT BUTTON */
+    .submit-btn {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+    }
+    .submit-btn:disabled {
+      background: #666;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    /* SUCCESS/ERROR MESSAGES */
+    .message {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+      border: 1px solid transparent;
+    }
+    .message.success {
+      background: rgba(0, 255, 204, 0.1);
+      color: #00ffcc;
+      border-color: rgba(0, 255, 204, 0.3);
+    }
+    .message.error {
+      background: rgba(255, 68, 68, 0.1);
+      color: #ff4444;
+      border-color: rgba(255, 68, 68, 0.3);
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: linear-gradient(135deg, #121212 0%, #1a202c 100%);
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    body.dark-mode .enrollment-hero {
+      background: linear-gradient(135deg, var(--bg-dark), #1a202c);
+    }
+    body.dark-mode .form-card {
+      background: var(--card-bg);
+      border-color: var(--border-color);
+    }
+    body.dark-mode .form-group label {
+      color: #b0c4d4;
+    }
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group textarea,
+    body.dark-mode .form-group select {
+      background: #2d2d2d;
+      border-color: var(--border-color);
+      color: #e0e0e0;
+    }
+    body.dark-mode .form-group input:focus,
+    body.dark-mode .form-group textarea:focus,
+    body.dark-mode .form-group select:focus {
+      background: #3d3d3d;
+      border-color: var(--accent-teal);
+    }
+    body.dark-mode .course-selection {
+      background: rgba(0, 255, 204, 0.05);
+      border-color: rgba(0, 255, 204, 0.3);
+    }
+    body.dark-mode .course-option:hover {
+      background: rgba(0, 255, 204, 0.1);
+    }
+    body.dark-mode .course-info h4 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .course-info p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer {
+      background: var(--card-bg);
+      color: #e0e0e0;
+    }
+    body.dark-mode .footer-brand h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-brand p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .footer-bottom {
+      color: #b0c4d4;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      .enrollment-hero h1 {
+        font-size: 2rem;
+      }
+      .enrollment-hero p {
+        font-size: 1rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: auto;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .enrollment-hero h1 {
+        font-size: 1.5rem;
+      }
+      .form-card {
+        padding: 1.5rem;
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus,
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+  <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENROLLMENT HERO -->
+  <section class="enrollment-hero">
+    <h1>Course Enrollment</h1>
+    <p>Choose your course and start your learning journey today. Our courses are designed to boost your career and skills.</p>
+  </section>
+
+  <!-- ENROLLMENT FORM -->
+  <section class="enrollment-form-container">
+    <div class="form-card">
+      <h2 style="margin-bottom: 20px; color: var(--primary-blue);">Enrollment Form</h2>
+      <form id="courseEnrollmentForm" action="enroll_course.php" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="full_name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+          <div class="form-group">
+            <label for="country">Country *</label>
+            <input type="text" id="country" name="country" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="currentJob">Current Job Title</label>
+          <input type="text" id="currentJob" name="current_job">
+        </div>
+        
+        <div class="form-group">
+          <label for="education">Education Background</label>
+          <textarea id="education" name="education" rows="3" placeholder="e.g., B.Sc Computer Science, MBA, etc."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="experience">Relevant Experience</label>
+          <textarea id="experience" name="experience" rows="3" placeholder="Describe your relevant experience..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Why do you want to take this course? *</label>
+          <textarea id="motivation" name="motivation" rows="4" placeholder="Tell us about your motivation and goals..." required></textarea>
+        </div>
+        
+        <div class="course-selection">
+          <label style="display: block; margin-bottom: 15px; color: var(--primary-blue); font-weight: 600;">Select Course *</label>
+          
+          <div class="course-option">
+            <input type="radio" id="hrBasics" name="course_id" value="1" required>
+            <div class="course-info">
+              <h4>HR Basics</h4>
+              <p>Intro to global HR practices. Duration: 6 weeks | Level: Beginner</p>
+            </div>
+          </div>
+          
+          <div class="course-option">
+            <input type="radio" id="advancedRecruitment" name="course_id" value="2">
+            <div class="course-info">
+              <h4>Advanced Recruitment</h4>
+              <p>Strategies for international hiring. Duration: 8 weeks | Level: Intermediate</p>
+            </div>
+          </div>
+          
+          <div class="course-option">
+            <input type="radio" id="leadership" name="course_id" value="3">
+            <div class="course-info">
+              <h4>Leadership & Development</h4>
+              <p>Build high-performing remote teams. Duration: 10 weeks | Level: Advanced</p>
+            </div>
+          </div>
+          
+          <div class="course-option">
+            <input type="radio" id="digitalSecurity" name="course_id" value="4">
+            <div class="course-info">
+              <h4>Digital HR Security</h4>
+              <p>Protect data in global operations. Duration: 4 weeks | Level: All Levels</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 10px; color: #b0c4d4; font-size: 0.9rem;">
+            <input type="checkbox" id="terms" name="terms" required>
+            I agree to the <a href="#" style="color: var(--primary-blue);">Terms of Service</a> and <a href="#" style="color: var(--primary-blue);">Privacy Policy</a>
+          </label>
+        </div>
+        
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <i class="fas fa-graduation-cap"></i> Enroll Now
+        </button>
+        
+        <!-- Success/Error Messages -->
+        <div id="message" class="message"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> translight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  // Course Selection Styling
+  const courseOptions = document.querySelectorAll('.course-option');
+  courseOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      // Remove active class from all options
+      courseOptions.forEach(opt => opt.style.background = 'transparent');
+      
+      // Add active class to clicked option
+      option.style.background = 'rgba(0, 255, 204, 0.1)';
+      
+      // Check the radio button
+      const radio = option.querySelector('input[type="radio"]');
+      radio.checked = true;
+    });
+  });
+
+  // Form Validation and Submission
+  const form = document.getElementById('courseEnrollmentForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const message = document.getElementById('message');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Remove previous errors
+    this.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+    this.querySelectorAll('.error-message').forEach(el => el.remove());
+    message.style.display = 'none';
+    
+    let isValid = true;
+    
+    // Validate required fields
+    const requiredFields = this.querySelectorAll('input[required], textarea[required]');
+    requiredFields.forEach(field => {
+      if (!field.value.trim()) {
+        field.classList.add('error');
+        const errorMsg = document.createElement('div');
+        errorMsg.className = 'error-message';
+        errorMsg.textContent = 'This field is required';
+        field.parentNode.insertBefore(errorMsg, field.nextSibling);
+        isValid = false;
+      }
+    });
+    
+    // Validate email
+    const email = document.getElementById('email');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email.value && !emailRegex.test(email.value)) {
+      email.classList.add('error');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'error-message';
+      errorMsg.textContent = 'Please enter a valid email address';
+      email.parentNode.insertBefore(errorMsg, email.nextSibling);
+      isValid = false;
+    }
+    
+    // Validate course selection
+    const courseRadios = document.querySelectorAll('input[name="course_id"]');
+    let courseSelected = false;
+    courseRadios.forEach(radio => {
+      if (radio.checked) courseSelected = true;
+    });
+    
+    if (!courseSelected) {
+      const courseSelection = document.querySelector('.course-selection');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'error-message';
+      errorMsg.textContent = 'Please select a course';
+      courseSelection.parentNode.insertBefore(errorMsg, courseSelection.nextSibling);
+      isValid = false;
+    }
+    
+    if (isValid) {
+      // Submit form via AJAX
+      submitForm();
+    }
+  });
+
+  // AJAX form submission
+  function submitForm() {
+    const formData = new FormData(form);
+
+    // Show loading state
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enrolling...';
+    submitBtn.disabled = true;
+
+    fetch('enroll_course.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      // Reset button
+      submitBtn.innerHTML = '<i class="fas fa-graduation-cap"></i> Enroll Now';
+      submitBtn.disabled = false;
+
+      if (data.success) {
+        // Show success message
+        message.innerHTML = `
+          <i class="fas fa-check-circle"></i> ${data.message}
+        `;
+        message.className = 'message success';
+        message.style.display = 'block';
+
+        // Reset form
+        form.reset();
+        courseOptions.forEach(opt => opt.style.background = 'transparent');
+      } else {
+        // Show error message
+        message.innerHTML = `
+          <i class="fas fa-exclamation-circle"></i> ${data.message}
+        `;
+        message.className = 'message error';
+        message.style.display = 'block';
+      }
+    })
+    .catch(error => {
+      // Reset button
+      submitBtn.innerHTML = '<i class="fas fa-graduation-cap"></i> Enroll Now';
+      submitBtn.disabled = false;
+
+      // Show error message
+      message.innerHTML = `
+        <i class="fas fa-exclamation-circle"></i> Network error. Please try again.
+      `;
+      message.className = 'message error';
+      message.style.display = 'block';
+    });
+  }
+
+  // Dark Mode Toggle
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+  }
+  
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+    setDarkMode(true);
+  } else {
+    setDarkMode(false);
+  }
+  
+  darkModeToggle.addEventListener('click', function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  });
+</script>
+
+</body>
+</html>
