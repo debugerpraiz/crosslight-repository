@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trans Light | Interpreters & Translators</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    .center-nav a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* INTERPRETERS HERO SECTION */
+    .interpreters-hero {
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+      color: #fff;
+      padding: 60px 20px 40px 20px;
+      text-align: center;
+    }
+    .interpreters-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .interpreters-hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+      line-height: 1.6;
+    }
+    .interpreters-cta {
+      margin-top: 30px;
+    }
+    
+    /* BUTTON STYLES */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      transform: translateY(-3px);
+    }
+    .cta-button.primary { background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal)); }
+    .cta-button.secondary {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .cta-button.secondary:hover {
+      background: white;
+      color: var(--primary-blue);
+    }
+    .cta-button.small {
+      padding: 8px 24px;
+      font-size: 1rem;
+    }
+    
+    /* INTERPRETERS LIST SECTION */
+    .interpreters-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .interpreter-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 32px 24px 24px 24px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .interpreter-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 40px rgba(0,198,255,0.13);
+    }
+    .interpreter-card i {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 18px;
+    }
+    .interpreter-card h3 {
+      margin-bottom: 10px;
+      color: var(--primary-blue);
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .interpreter-card .languages {
+      font-size: 1.1rem;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .interpreter-card .rating {
+      color: #FFD700;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    .interpreter-card p {
+      font-size: 1rem;
+      margin-bottom: 18px;
+      color: #b0c4d4;
+      line-height: 1.5;
+    }
+    .interpreter-card .cta-button {
+      margin-top: 10px;
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    body.dark-mode .interpreters-hero {
+      background: linear-gradient(135deg, var(--bg-dark), #1a202c);
+    }
+    body.dark-mode .interpreter-card {
+      background: var(--card-bg);
+      color: #e0e0e0;
+    }
+    body.dark-mode .interpreter-card h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .interpreter-card p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .interpreter-card .languages {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .cta-button.primary {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+    }
+    body.dark-mode .cta-button.primary:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+    }
+    body.dark-mode .cta-button.secondary {
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
+    body.dark-mode .cta-button.secondary:hover {
+      background: var(--primary-blue);
+      color: var(--bg-dark);
+    }
+    body.dark-mode .footer {
+      background: var(--card-bg);
+      color: #e0e0e0;
+    }
+    body.dark-mode .footer-brand p,
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: var(--primary-blue) !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      /* Interpreters Hero */
+      .interpreters-hero h1 {
+        font-size: 2rem;
+      }
+      .interpreters-hero p {
+        font-size: 1.1rem;
+        padding: 0 10px;
+      }
+      
+      /* Interpreters List */
+      .interpreters-list {
+        grid-template-columns: 1fr;
+        padding: 30px 10px;
+        gap: 20px;
+      }
+      .interpreter-card {
+        padding: 25px 20px;
+      }
+      .interpreters-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .interpreters-cta .cta-button.secondary {
+        margin-left: 0;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .footer-contact p {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .interpreters-hero {
+        padding: 40px 15px 30px 15px;
+      }
+      .interpreters-list {
+        padding: 20px 10px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .interpreters-hero h1 {
+        font-size: 1.8rem;
+      }
+      .interpreters-hero p {
+        font-size: 1rem;
+      }
+      .interpreter-card {
+        padding: 20px 15px;
+      }
+      .interpreter-card i {
+        font-size: 2rem;
+      }
+      .interpreter-card h3 {
+        font-size: 1.2rem;
+      }
+      .cta-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html" class="active"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="interpreters-hero">
+    <h1>Professional Interpreters & Translators</h1>
+    <p>Break language barriers and connect globally with our certified interpreters and translators. We offer real-time interpretation, document translation, and localization in 50+ languages for business, legal, medical, and more.</p>
+    <div class="interpreters-cta">
+      <a href="contact.html" class="cta-button primary">Request an Interpreter</a>
+      <a href="signup.html" class="cta-button secondary" style="margin-left:15px;">Join as Interpreter</a>
+    </div>
+  </section>
+  <section class="interpreters-list">
+    <div class="interpreter-card">
+      <i class="fas fa-user-tie"></i>
+      <h3>Maria Gomez</h3>
+      <div class="languages">Spanish, English, French</div>
+      <div class="rating">★★★★★</div>
+      <p>Specialized in business and legal interpretation. 8+ years experience with global clients.</p>
+      <a href="contact.html" class="cta-button small">Book Now</a>
+    </div>
+    <div class="interpreter-card">
+      <i class="fas fa-user-graduate"></i>
+      <h3>Kenji Tanaka</h3>
+      <div class="languages">Japanese, English</div>
+      <div class="rating">★★★★☆</div>
+      <p>Expert in technical and medical translation. Fast, accurate, and confidential.</p>
+      <a href="contact.html" class="cta-button small">Book Now</a>
+    </div>
+    <div class="interpreter-card">
+      <i class="fas fa-user-nurse"></i>
+      <h3>Fatima Al-Sayed</h3>
+      <div class="languages">Arabic, English, French</div>
+      <div class="rating">★★★★★</div>
+      <p>Medical and conference interpreter. Trusted by hospitals and international NGOs.</p>
+      <a href="contact.html" class="cta-button small">Book Now</a>
+    </div>
+    <div class="interpreter-card">
+      <i class="fas fa-user"></i>
+      <h3>Jean Dupont</h3>
+      <div class="languages">French, English, German</div>
+      <div class="rating">★★★★☆</div>
+      <p>Certified translator for legal, academic, and immigration documents.</p>
+      <a href="contact.html" class="cta-button small">Book Now</a>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+        <p><i class="fas fa-shield-alt"></i> Secure & Encrypted Platform</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:crosslight@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Cross Light. All Rights Reserved. | Secured by Industry Standards
+    </div>
+  </footer>
+</div>
+<script>
+  // Hamburger Menu
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+  
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+  
+  // Set year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+  
+  // Dark mode toggle (if needed - can be added back if you want floating button)
+  function setDarkMode(on) {
+    if (on) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+  }
+  
+  // Check for dark mode preference
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+    setDarkMode(true);
+  }
+</script>
+</body>
+</html>

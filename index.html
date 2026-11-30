@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Light | Global HR & Professional Services Platform</title>
+  <meta name="description"
+    content="Cross Light - Your trusted global HR platform connecting talent worldwide. Find jobs, hire professionals, access training courses, and more.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35, 42, 54, 0.92);
+    }
+
+    /* Smooth scrolling and box-sizing reset */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #0f172a;
+      color: var(--text-light);
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* LOGO STYLES */
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      padding: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      object-fit: contain;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .logo-img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    .invert-logo {
+      filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);
+      transition: filter 0.3s;
+    }
+
+    .animated-logo {
+      animation: logoPop 1.2s cubic-bezier(.4, 0, .6, 1);
+    }
+
+    @keyframes logoPop {
+      0% {
+        transform: scale(0.7) rotate(-10deg);
+        opacity: 0;
+      }
+
+      60% {
+        transform: scale(1.15) rotate(6deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #0f172a;
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+
+    .center-nav i {
+      font-size: 1.5rem;
+    }
+
+    .center-nav span {
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: #0f172a;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 40px 20px;
+      overflow: hidden;
+    }
+
+    .hero-section .hero-bg-animated {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 60% 40%, var(--accent-teal) 0%, transparent 60%),
+        radial-gradient(circle at 30% 70%, var(--primary-blue) 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: heroBGmove 12s linear infinite alternate;
+    }
+
+    @keyframes heroBGmove {
+      0% {
+        background-position: 60% 40%, 30% 70%;
+      }
+
+      100% {
+        background-position: 70% 50%, 40% 80%;
+      }
+    }
+
+    .hero-section .hero-map-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      z-index: 1;
+      pointer-events: none;
+      filter: grayscale(1) brightness(1.1) contrast(1.1);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-content .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-content .tagline {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .cta-button.primary {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: var(--text-light);
+      border: none;
+    }
+
+    .cta-button.primary:hover {
+      background: var(--accent-teal);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .cta-button.secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+      transform: translateY(-3px);
+    }
+
+    .hero-counters {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .counter-block {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 1rem;
+      padding: 1.5rem 2.5rem;
+      text-align: center;
+      min-width: 140px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .counter-block i {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .counter {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: white;
+      display: inline-block;
+    }
+
+    .counter-block p {
+      margin: 0.3rem 0 0 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .counter-block:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+    }
+
+    /* FEATURES SECTION */
+    .features-section {
+      padding: 80px 20px;
+      background: #0f172a;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary-blue);
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.15rem;
+      color: #b0c4d4;
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      padding: 35px 25px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--border-color);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .feature-card.fade-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 198, 255, 0.15);
+    }
+
+    .feature-card .icon-wrapper {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-teal), var(--primary-blue));
+      border-radius: 50%;
+      margin: 0 auto 20px auto;
+      font-size: 2rem;
+      color: white;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover .icon-wrapper {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--primary-blue);
+    }
+
+    .feature-card p {
+      color: #b0c4d4;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .feature-card .learn-more {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .feature-card .learn-more:hover {
+      color: var(--accent-teal);
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 70% 30%, var(--accent-teal) 0%, transparent 50%);
+      opacity: 0.15;
+    }
+
+    .cta-section .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+
+    .cta-section .cta-button {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: var(--text-light);
+    }
+
+    .cta-section .cta-button:hover {
+      background: var(--accent-teal);
+      transform: translateY(-3px);
+    }
+
+    /* TESTIMONIALS SECTION */
+    .testimonials-section {
+      padding: 80px 20px;
+      background: #0f172a;
+      text-align: center;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .testimonial-card {
+      background: var(--glass-bg);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: left;
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+    }
+
+    .testimonial-card .quote-icon {
+      font-size: 2rem;
+      color: var(--primary-blue);
+      margin-bottom: 15px;
+    }
+
+    .testimonial-card p {
+      color: #b0c4d4;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card .author {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .testimonial-card .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .testimonial-card .author-info h4 {
+      color: var(--primary-blue);
+      margin-bottom: 3px;
+    }
+
+    .testimonial-card .author-info span {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 50px 20px 30px 20px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 30px;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, white, var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 300px;
+      line-height: 1.6;
+    }
+
+    .footer-links h4 {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-teal);
+      transform: translateX(5px);
+    }
+
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* FLOATING BUTTONS */
+    #backToTop,
+    #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    }
+
+    #darkModeToggle {
+      bottom: 90px;
+      right: 30px;
+      background: var(--primary-blue);
+    }
+
+    #backToTop.show,
+    #backToTop:hover,
+    #darkModeToggle:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* DARK MODE */
+    body.dark-mode {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    body.dark-mode .center-nav a {
+      color: var(--text-light);
+    }
+
+    body.dark-mode .hero-section {
+      background: linear-gradient(135deg, var(--bg-dark), #1a202c);
+    }
+
+    body.dark-mode .feature-card {
+      background: var(--card-bg);
+    }
+
+    body.dark-mode .feature-card h3 {
+      color: var(--primary-blue);
+    }
+
+    body.dark-mode .feature-card p {
+      color: #b0c4d4;
+    }
+
+    body.dark-mode .section-subtitle {
+      color: #b0c4d4;
+    }
+
+    body.dark-mode .testimonial-card {
+      background: var(--card-bg);
+      border-color: var(--border-color);
+    }
+
+    body.dark-mode .testimonial-card p {
+      color: #b0c4d4;
+    }
+
+    body.dark-mode .footer {
+      background: var(--card-bg);
+    }
+
+    body.dark-mode .footer-links a {
+      color: #b0c4d4;
+    }
+
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: var(--primary-blue) !important;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-content .tagline {
+        font-size: 1.1rem;
+      }
+
+      .hero-counters {
+        gap: 1rem;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .counter-block {
+        width: 80%;
+        max-width: 250px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-button {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+
+      .footer-contact p {
+        justify-content: center;
+      }
+
+      .footer-socials {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section {
+        min-height: 80vh;
+        padding: 40px 15px 30px 15px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- STICKY NAV -->
+    <nav class="center-nav sticky" aria-label="Main Navigation">
+      <div class="nav-container">
+        <!-- Hamburger Toggle -->
+        <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Nav Links -->
+        <div class="nav-links">
+          <a href="index.html" class="active"><i class="fas fa-home"></i><span>Home</span></a>
+          <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+          <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+          <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+          <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+          <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+          <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+          <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+          <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+          <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+          <a href="employer-dashboard.html"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-bg-animated"></div>
+      <img src="worldmap.webp" alt="World Map" class="hero-map-bg" loading="lazy" aria-hidden="true">
+      <div class="hero-content">
+        <div class="brand">
+          <img src="crosslightlogo.png" alt="Cross Light Logo" class="logo-img animated-logo" id="mainLogo"
+            loading="lazy">
+        </div>
+        <h1>Welcome to <span class="highlight">Cross Light</span></h1>
+        <p class="tagline">Your trusted global HR platform connecting talent worldwide. Find your dream job, hire top
+          professionals, access training courses, and more.</p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="cta-button primary"><i class="fas fa-user-plus"></i> Get Started</a>
+          <a href="about.html" class="cta-button secondary"><i class="fas fa-info-circle"></i> Learn More</a>
+        </div>
+        <div class="hero-counters">
+          <div class="counter-block">
+            <i class="fas fa-globe"></i>
+            <span class="counter" data-target="50">0</span>+
+            <p>Countries</p>
+          </div>
+          <div class="counter-block">
+            <i class="fas fa-users"></i>
+            <span class="counter" data-target="100000">0</span>+
+            <p>Professionals</p>
+          </div>
+          <div class="counter-block">
+            <i class="fas fa-briefcase"></i>
+            <span class="counter" data-target="5000">0</span>+
+            <p>Jobs Posted</p>
+          </div>
+          <div class="counter-block">
+            <i class="fas fa-building"></i>
+            <span class="counter" data-target="2000">0</span>+
+            <p>Companies</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+      <h2 class="section-title">Why Choose Cross Light?</h2>
+      <p class="section-subtitle">We bridge the gap between talent and opportunity across the globe with our
+        comprehensive HR solutions.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-globe"></i></div>
+          <h3>Global Reach</h3>
+          <p>Connect with employers and job seekers from over 50 countries worldwide. Our platform transcends borders.
+          </p>
+          <a href="about.html" class="learn-more">Learn More →</a>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-search-dollar"></i></div>
+          <h3>Job Opportunities</h3>
+          <p>Access thousands of job listings across various industries. Find your perfect match with our smart matching
+            system.</p>
+          <a href="jobs.html" class="learn-more">Browse Jobs →</a>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Training Courses</h3>
+          <p>Enhance your skills with our professional training programs. Get certified and advance your career.</p>
+          <a href="courses.html" class="learn-more">View Courses →</a>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-shield-alt"></i></div>
+          <h3>Secure Platform</h3>
+          <p>Your data is protected with enterprise-grade encryption. We prioritize your privacy and security.</p>
+          <a href="contact.html" class="learn-more">Contact Us →</a>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-language"></i></div>
+          <h3>Professional Interpreters</h3>
+          <p>Access certified interpreters for seamless communication across language barriers in your business.</p>
+          <a href="interpreters.html" class="learn-more">Find Interpreters →</a>
+        </div>
+        <div class="feature-card">
+          <div class="icon-wrapper"><i class="fas fa-handshake"></i></div>
+          <h3>Trusted Service</h3>
+          <p>Join thousands of satisfied users who have found success through our platform since 2026.</p>
+          <a href="signup.html" class="learn-more">Join Now →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Career?</h2>
+        <p>Join our global community of professionals and start your journey today. It's free to sign up!</p>
+        <a href="signup.html" class="cta-button"><i class="fas fa-user-plus"></i> Create Free Account</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials-section">
+      <h2 class="section-title">What Our Users Say</h2>
+      <p class="section-subtitle">Hear from professionals who have found success through Cross Light.</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+          <p>"Cross Light helped me find my dream job in another country. The process was smooth and the support was
+            excellent!"</p>
+          <div class="author">
+            <div class="author-avatar">JM</div>
+            <div class="author-info">
+              <h4>James Mitchell</h4>
+              <span>Software Engineer, UK</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+          <p>"We hired amazing talent through Cross Light. The quality of candidates and the platform features are
+            outstanding."</p>
+          <div class="author">
+            <div class="author-avatar">SC</div>
+            <div class="author-info">
+              <h4>Sarah Chen</h4>
+              <span>HR Director, USA</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+          <p>"The training courses helped me upskill and land a better position. Highly recommend Cross Light!"</p>
+          <div class="author">
+            <div class="author-avatar">AO</div>
+            <div class="author-info">
+              <h4>Amara Okonkwo</h4>
+              <span>Marketing Manager, Nigeria</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Cross Light</h3>
+          <p>Your trusted global HR platform connecting talent with opportunity worldwide since 2026.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="jobs.html">Find Jobs</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>For Users</h4>
+          <a href="signup.html">Sign Up</a>
+          <a href="login.html">Login</a>
+          <a href="courses.html">Courses</a>
+          <a href="interpreters.html">Interpreters</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+          <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+          <p><i class="fas fa-shield-alt"></i> Secure & Encrypted</p>
+          <div class="footer-socials">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:crosslight@gmail.com"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Cross Light. All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+    <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+  </div>
+
+  <script>
+    // Hamburger Menu
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      hamburger.querySelector('i').classList.toggle('fa-bars');
+      hamburger.querySelector('i').classList.toggle('fa-times');
+    });
+
+    // Close on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+      });
+    });
+
+    // Highlight Active Page
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+    // Dynamic Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Feature Card Animations
+    const featureCards = document.querySelectorAll('.feature-card');
+    const cardObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('fade-in');
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    featureCards.forEach(card => cardObserver.observe(card));
+
+    // Animated Counters
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.getAttribute('data-target');
+          let count = 0;
+          const increment = target / 100;
+          const timer = setInterval(() => {
+            count += increment;
+            if (count >= target) {
+              counter.innerText = target;
+              clearInterval(timer);
+            } else {
+              counter.innerText = Math.ceil(count);
+            }
+          }, 20);
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('show', window.scrollY > 300);
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Dark Mode
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+    const logoImg = document.getElementById('mainLogo');
+
+    function setDarkMode(on) {
+      if (on) {
+        body.classList.add('dark-mode');
+        darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        if (logoImg) logoImg.classList.add('invert-logo');
+      } else {
+        body.classList.remove('dark-mode');
+        darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        if (logoImg) logoImg.classList.remove('invert-logo');
+      }
+    }
+
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const darkPref = localStorage.getItem('darkMode');
+
+    if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+      setDarkMode(true);
+    } else {
+      setDarkMode(false);
+    }
+
+    darkModeToggle.addEventListener('click', function () {
+      const isDark = !body.classList.contains('dark-mode');
+      setDarkMode(isDark);
+      localStorage.setItem('darkMode', isDark);
+    });
+  </script>

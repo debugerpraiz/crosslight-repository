@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Light | Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* LOGO STYLES */
+    .logo-img {
+      width: 80px;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+    .logo-img:hover { transform: scale(1.1) rotate(5deg); }
+    @media (max-width: 768px) {
+      .logo-img { width: 60px; }
+    }
+    .invert-logo { filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1); transition: filter 0.3s; }
+    .animated-logo { animation: logoPop 1.2s cubic-bezier(.4,0,.6,1); }
+    @keyframes logoPop {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* SERVICES HERO SECTION */
+    .services-hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 40px 0 30px 0;
+      overflow: hidden;
+    }
+    .services-hero .hero-bg-animated {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 60% 40%, var(--accent-teal) 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, var(--primary-blue) 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: heroBGmove 12s linear infinite alternate;
+    }
+    @keyframes heroBGmove {
+      0% { background-position: 60% 40%, 30% 70%; }
+      100% { background-position: 70% 50%, 40% 80%; }
+    }
+    .services-hero .hero-map-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      z-index: 1;
+      pointer-events: none;
+      filter: grayscale(1) brightness(1.1) contrast(1.1);
+    }
+    .services-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem 1.5rem;
+      border-radius: 1.5rem;
+    }
+    .glass {
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(8px) saturate(1.2);
+      -webkit-backdrop-filter: blur(8px) saturate(1.2);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #232a36;
+    }
+    .services-hero .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .services-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 0.2rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+    }
+    .highlight {
+      color: var(--accent-teal);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent-teal) 30%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .services-hero .hero-counters {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0 1.2rem 0;
+    }
+    .counter-block {
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 1.2rem 2rem;
+      text-align: center;
+      min-width: 120px;
+      transition: transform 0.2s;
+    }
+    .counter-block i {
+      font-size: 2rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+    .counter {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #222;
+      display: inline-block;
+    }
+    .counter-block p {
+      margin: 0.3rem 0 0 0;
+      color: #666;
+    }
+    .counter-block:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+    }
+    
+    /* SERVICES LIST SECTION */
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 40px auto 0 auto;
+      padding: 40px 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: var(--primary-blue);
+      text-align: center;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #666;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      justify-content: center;
+      align-items: stretch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* SERVICE OFFER CARDS */
+    .service-offer-card {
+      position: relative;
+      background: var(--glass-bg);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 38px 28px 32px 28px;
+      margin-bottom: 10px;
+      transition: box-shadow 0.25s, transform 0.25s, background 0.25s;
+      overflow: hidden;
+      z-index: 1;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+    .service-offer-card:hover {
+      box-shadow: 0 8px 32px rgba(0,198,255,0.13);
+      transform: translateY(-8px) scale(1.03);
+      background: linear-gradient(135deg, var(--card-bg) 60%, var(--primary-blue) 100%);
+    }
+    .service-icon-bg {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent-teal) 60%, var(--primary-blue) 100%);
+      border-radius: 50%;
+      margin: 0 auto 18px auto;
+      box-shadow: 0 2px 12px rgba(0,198,255,0.10);
+      font-size: 2.2rem;
+      color: #fff;
+      transition: background 0.3s, color 0.3s;
+    }
+    .service-offer-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--primary-blue);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .service-offer-card p {
+      color: #b0c4d4;
+      margin-bottom: 18px;
+      min-height: 48px;
+    }
+    
+    /* BUTTON STYLES */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      transform: translateY(-3px);
+    }
+    .cta-button.primary { background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal)); }
+    .cta-button.small { padding: 10px 22px; font-size: 0.98rem; border-radius: 30px; font-weight: 600; }
+    .big-cta {
+      font-size: 1.15rem;
+      padding: 18px 38px;
+      border-radius: 40px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 24px rgba(0,198,255,0.13);
+    }
+    .pulse {
+      animation: pulseBtn 1.8s infinite cubic-bezier(.4,0,.6,1);
+    }
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(0,198,255,0.3); }
+      70% { box-shadow: 0 0 0 12px rgba(0,198,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,198,255,0); }
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 { 
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-contact p { margin: 10px 0; }
+    .footer-socials a { 
+      color: var(--text-light);
+      font-size: 1.3rem;
+      margin: 0 0.5rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover { color: var(--accent-teal); transform: scale(1.2) rotate(-8deg); }
+    .footer-bottom { text-align: center; margin-top: 20px; font-size: 0.9rem; }
+    
+    /* FLOATING BUTTONS */
+    #backToTop, #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+    }
+    #darkModeToggle {
+      bottom: 90px;
+      right: 30px;
+      background: var(--primary-blue);
+    }
+    #backToTop.show, #backToTop:hover, #darkModeToggle:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    
+    /* DARK MODE */
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.dark-mode .center-nav a {
+      color: var(--text-light);
+    }
+    body.dark-mode .services-hero {
+      background: linear-gradient(120deg, var(--bg-dark) 60%, #1a202c 100%);
+    }
+    body.dark-mode .glass {
+      background: var(--glass-bg);
+      border: 1px solid rgba(0,198,255,0.13);
+      color: var(--text-light);
+    }
+    body.dark-mode .services-hero h1 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .tagline {
+      color: #b0c4d4;
+    }
+    body.dark-mode .counter-block {
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    body.dark-mode .counter-block i {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .counter {
+      color: var(--text-light);
+    }
+    body.dark-mode .counter-block p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .service-offer-card {
+      background: var(--card-bg);
+      box-shadow: 0 4px 24px rgba(0,198,255,0.10);
+    }
+    body.dark-mode .service-offer-card:hover {
+      background: linear-gradient(135deg, var(--card-bg) 60%, var(--primary-blue) 100%);
+    }
+    body.dark-mode .service-icon-bg {
+      background: linear-gradient(135deg, var(--primary-blue) 60%, var(--card-bg) 100%);
+      color: #fff;
+    }
+    body.dark-mode .service-offer-card h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .service-offer-card p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .section-title {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .section-subtitle {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer {
+      background: var(--card-bg);
+      color: var(--text-light);
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .cta-button {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: #fff;
+    }
+    body.dark-mode .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    
+    /* FONT AWESOME ICONS IN DARK MODE */
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: var(--primary-blue) !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links { 
+        display: none; 
+        flex-direction: column; 
+        gap: 15px; 
+        align-items: center;
+      }
+      .services-hero .hero-counters {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+        padding: 40px 15px;
+      }
+      .services-list {
+        grid-template-columns: 1fr;
+        padding: 40px 15px;
+      }
+      .services-hero-content {
+        padding: 1.2rem 0.5rem;
+      }
+      .services-hero h1 {
+        font-size: 2rem;
+      }
+      .service-offer-card {
+        padding: 24px 10px 20px 10px;
+      }
+      .service-icon-bg { 
+        width: 48px; 
+        height: 48px; 
+        font-size: 1.3rem; 
+      }
+      .counter-block {
+        min-width: 180px;
+        width: 80vw;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      #backToTop, #darkModeToggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 1.2rem;
+        right: 1.2rem;
+      }
+      #darkModeToggle {
+        bottom: 5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .big-cta { 
+        font-size: 1rem; 
+        padding: 14px 18px; 
+      }
+      .cta-button { 
+        min-width: 100%; 
+      }
+    }
+    
+    @media (max-width: 700px) {
+      .services-list .feature-grid {
+        justify-items: center;
+        align-items: center;
+      }
+      .services-list .feature-card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+    
+    @media (max-width: 900px) {
+      .services-hero .hero-counters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV (Consistent across site) -->
+  <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html" class="active"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SERVICES HERO -->
+  <section class="services-hero">
+    <div class="hero-bg-animated"></div>
+    <img src="worldmap.webp" alt="World Map" class="hero-map-bg" loading="lazy" aria-hidden="true">
+    <div class="services-hero-content glass">
+      <div class="brand">
+<img src="crosslightlogo.png" alt="Cross Light Logo" class="logo-img animated-logo" id="mainLogo" loading="lazy">
+        <h1>Our <span class="highlight">Global HR Services</span></h1>
+      </div>
+      <p class="tagline">Comprehensive solutions for <span class="highlight">international recruitment</span>, <span class="highlight">placement</span>, <span class="highlight">training</span>, and secure digital HR management.</p>
+      <div class="hero-counters">
+        <div class="counter-block">
+          <i class="fas fa-search-dollar"></i>
+          <span class="counter" data-target="5000">0</span>+
+          <p>Jobs Filled</p>
+        </div>
+        <div class="counter-block">
+          <i class="fas fa-user-tie"></i>
+          <span class="counter" data-target="2000">0</span>+
+          <p>Employers Served</p>
+        </div>
+        <div class="counter-block">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span class="counter" data-target="300">0</span>+
+          <p>Courses Offered</p>
+        </div>
+      </div>
+      <a href="contact.html" class="cta-button primary big-cta pulse" style="margin-top:40px; display:inline-block;"><i class="fas fa-envelope"></i> Get a Quote</a>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="services-list">
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-subtitle">Explore our full suite of global HR solutions, designed for modern organizations and professionals.</p>
+    <div class="feature-grid">
+      <div class="feature-card service-offer-card" data-animation="fade-up">
+        <div class="service-icon-bg"><i class="fas fa-search-dollar"></i></div>
+        <h3>International Recruitment</h3>
+        <p>We source top talent worldwide using advanced AI matching and a vast global network.</p>
+        <a href="contact.html" class="cta-button small">Learn More</a>
+      </div>
+      <div class="feature-card service-offer-card" data-animation="fade-up" data-delay="200">
+        <div class="service-icon-bg"><i class="fas fa-user-tie"></i></div>
+        <h3>Professional Placement</h3>
+        <p>Seamless, compliant job placements with visa support and cultural integration guidance.</p>
+        <a href="contact.html" class="cta-button small">Learn More</a>
+      </div>
+      <div class="feature-card service-offer-card" data-animation="fade-up" data-delay="400">
+        <div class="service-icon-bg"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>Training & Development</h3>
+        <p>Customized online programs and certifications for career growth and team upskilling.</p>
+        <a href="courses.html" class="cta-button small">View Courses</a>
+      </div>
+      <div class="feature-card service-offer-card" data-animation="fade-up" data-delay="600">
+        <div class="service-icon-bg"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure Digital HR</h3>
+        <p>Encrypted platforms for payroll, compliance, and data protection with anti-hacking features.</p>
+        <a href="contact.html" class="cta-button small">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+        <p><i class="fas fa-shield-alt"></i> Secure & Encrypted Platform</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:crosslight@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+  <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+</div>
+
+<script>
+  // Hamburger Menu
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  // Dynamic Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Simple Fade Animation on Scroll
+  const items = document.querySelectorAll('[data-animation]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  items.forEach(item => {
+    item.style.opacity = 0;
+    item.style.transform = 'translateY(50px)';
+    item.style.transition = `opacity 0.8s ease ${item.dataset.delay || 0}ms, transform 0.8s ease ${item.dataset.delay || 0}ms`;
+    observer.observe(item);
+  });
+
+  // Animated Counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.innerText = target;
+            clearInterval(timer);
+          } else {
+            counter.innerText = Math.ceil(count);
+          }
+        }, 20);
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(counter => counterObserver.observe(counter));
+
+  // Back to Top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+  // Dark Mode
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const logoImg = document.getElementById('mainLogo');
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      if (logoImg) logoImg.classList.add('invert-logo');
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      if (logoImg) logoImg.classList.remove('invert-logo');
+    }
+  }
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) setDarkMode(true);
+  else setDarkMode(false);
+  darkModeToggle.onclick = function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  };
+</script>
+
+</body>
+</html>

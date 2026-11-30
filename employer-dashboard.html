@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trans Light | Employer Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #007BFF;
+      --accent-teal: #00BFA5;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    
+    /* Navigation Highlight */
+    .highlight-nav {
+      background: var(--accent-teal) !important;
+      color: white !important;
+      border-radius: 50px;
+      padding: 10px 15px;
+    }
+    .highlight-nav:hover {
+      background: #008f7a !important;
+    }
+    .signup-link-nav {
+      color: var(--accent-teal) !important;
+      font-weight: bold;
+    }
+    .nav-links a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* DASHBOARD HERO SECTION */
+    .dashboard-hero {
+      position: relative;
+      min-height: 45vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 40px 0 30px 0;
+      overflow: hidden;
+    }
+    .dashboard-hero .hero-bg-animated {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 60% 40%, #00bfa5 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, #007bff 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: heroBGmove 12s linear infinite alternate;
+    }
+    @keyframes heroBGmove {
+      0% { background-position: 60% 40%, 30% 70%; }
+      100% { background-position: 70% 50%, 40% 80%; }
+    }
+    .dashboard-hero .hero-map-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      z-index: 1;
+      pointer-events: none;
+      filter: grayscale(1) brightness(1.1) contrast(1.1);
+    }
+    .dashboard-hero .dashboard-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem 1.5rem;
+      border-radius: 1.5rem;
+    }
+    .glass {
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(8px) saturate(1.2);
+      -webkit-backdrop-filter: blur(8px) saturate(1.2);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #232a36;
+    }
+    .dashboard-hero .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-img {
+      width: 80px;
+      height: auto;
+      transition: transform 0.3s ease;
+      margin-bottom: 0.5rem;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+    }
+    .logo-img:hover { transform: scale(1.1) rotate(5deg); }
+    .animated-logo {
+      animation: logoPop 1.2s cubic-bezier(.4,0,.6,1);
+    }
+    @keyframes logoPop {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .dashboard-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 0.2rem;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .highlight {
+      color: var(--accent-teal);
+      font-weight: 700;
+      background: linear-gradient(90deg, #00bfa5 30%, #007bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* POST JOB FORM SECTION */
+    .post-job-form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px 0 60px 0;
+      padding: 0 20px;
+    }
+    .post-job-card {
+      background: linear-gradient(135deg, #f8fafc 80%, #e3f0ff 100%);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(0,123,255,0.07);
+      padding: 38px 28px 32px 28px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      transition: box-shadow 0.25s, transform 0.25s, background 0.25s;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .post-job-card h2 {
+      text-align: center;
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .post-job-card form {
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 18px;
+      background: rgba(0,191,165,0.06);
+      border-radius: 8px;
+      padding: 8px 12px;
+      transition: background 0.2s;
+    }
+    .form-group label {
+      margin-right: 12px;
+      font-size: 1.2rem;
+      color: var(--primary-blue);
+      min-width: 32px;
+      text-align: center;
+    }
+    .form-group input,
+    .form-group textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      padding: 10px 0;
+      color: #232a36;
+      outline: none;
+      font-family: 'Roboto', sans-serif;
+    }
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #666;
+    }
+    
+    /* BUTTON STYLES */
+    .cta-button {
+      display: inline-block;
+      background: var(--accent-teal);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1.1rem;
+      font-family: 'Roboto', sans-serif;
+    }
+    .cta-button:hover {
+      background: #008f7a;
+      transform: translateY(-3px);
+    }
+    .big-cta {
+      font-size: 1.15rem;
+      padding: 18px 38px;
+      border-radius: 40px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 24px rgba(0,191,165,0.13);
+      width: 100%;
+      margin-top: 18px;
+    }
+    .pulse {
+      animation: pulseBtn 1.8s infinite cubic-bezier(.4,0,.6,1);
+    }
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(0,191,165,0.3); }
+      70% { box-shadow: 0 0 0 12px rgba(0,191,165,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,191,165,0); }
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* FLOATING BUTTONS */
+    #backToTop, #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+    }
+    #darkModeToggle {
+      left: 30px;
+      background: var(--primary-blue);
+    }
+    #backToTop.show, #backToTop:hover, #darkModeToggle:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    
+    /* LOGO INVERT FOR DARK MODE */
+    .invert-logo {
+      filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);
+      transition: filter 0.3s;
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: #121212;
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: #181c24;
+      border-bottom: 1px solid #232a36;
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: #00c6ff;
+    }
+    body.dark-mode .nav-links.active {
+      background: #1e1e1e;
+    }
+    body.dark-mode .dashboard-hero {
+      background: linear-gradient(135deg, #232a36, #1a202c);
+    }
+    body.dark-mode .dashboard-hero .hero-bg-animated {
+      background: radial-gradient(circle at 60% 40%, #00c6ff 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, #232a36 0%, transparent 70%);
+    }
+    body.dark-mode .glass {
+      background: rgba(35,42,54,0.92);
+      border: 1px solid rgba(0,198,255,0.13);
+      color: #e0e0e0;
+    }
+    body.dark-mode .dashboard-hero h1 {
+      color: #00c6ff;
+    }
+    body.dark-mode .tagline {
+      color: #b0c4d4;
+    }
+    body.dark-mode .highlight {
+      background: linear-gradient(90deg, #00c6ff 30%, #007bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .post-job-card {
+      background: linear-gradient(135deg, #232a36 80%, #1a202c 100%);
+      box-shadow: 0 4px 24px rgba(0,198,255,0.10);
+    }
+    body.dark-mode .post-job-card h2 {
+      color: #00c6ff;
+    }
+    body.dark-mode .form-group {
+      background: rgba(0,198,255,0.10);
+    }
+    body.dark-mode .form-group label {
+      color: #00c6ff;
+    }
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group textarea {
+      color: #e0e0e0;
+    }
+    body.dark-mode .form-group input::placeholder,
+    body.dark-mode .form-group textarea::placeholder {
+      color: #b0c4d4;
+    }
+    body.dark-mode .cta-button {
+      background: linear-gradient(90deg, #00c6ff, #007bff);
+    }
+    body.dark-mode .cta-button:hover {
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+    }
+    body.dark-mode .footer {
+      background: #0d1117;
+      color: #e0e0e0;
+    }
+    body.dark-mode .footer-brand p,
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: #00c6ff;
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: #00ffcc;
+    }
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: #00c6ff !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      /* Dashboard Hero */
+      .dashboard-hero {
+        min-height: 40vh;
+        padding: 30px 0 20px 0;
+      }
+      .dashboard-hero .dashboard-hero-content {
+        padding: 1.5rem 1rem 1rem 1rem;
+      }
+      .dashboard-hero h1 {
+        font-size: 2rem;
+      }
+      .tagline {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+      
+      /* Post Job Form */
+      .post-job-form {
+        margin: 20px 0 40px 0;
+        padding: 0 15px;
+      }
+      .post-job-card {
+        padding: 24px 15px 20px 15px;
+      }
+      .post-job-card h2 {
+        font-size: 1.3rem;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .footer-contact p {
+        justify-content: center;
+      }
+      
+      /* Floating Buttons */
+      #backToTop,
+      #darkModeToggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 1.2rem;
+      }
+      #backToTop {
+        right: 1.2rem;
+      }
+      #darkModeToggle {
+        left: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .dashboard-hero h1 {
+        font-size: 1.8rem;
+      }
+      .logo-img {
+        width: 60px;
+      }
+      .big-cta {
+        font-size: 1rem;
+        padding: 14px 20px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .post-job-card {
+        padding: 20px 10px 15px 10px;
+      }
+      .form-group {
+        padding: 6px 10px;
+      }
+      .form-group input,
+      .form-group textarea {
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus,
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+ <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD HERO -->
+  <section class="dashboard-hero">
+    <div class="hero-bg-animated"></div>
+    <img src="worldmap.webp" alt="World Map" class="hero-map-bg" loading="lazy" aria-hidden="true">
+    <div class="dashboard-hero-content glass">
+      <div class="brand">
+<img src="crosslightlogo.png" alt="Cross Light Logo" class="logo-img animated-logo" id="mainLogo" loading="lazy">
+        <h1><span class="highlight">Employer Dashboard</span></h1>
+      </div>
+      <p class="tagline">Post jobs, manage applications, and grow your team globally with <span class="highlight">Cross Light</span>.</p>
+    </div>
+  </section>
+
+  <!-- POST JOB FORM -->
+  <section class="post-job-form">
+    <div class="post-job-card glass">
+      <h2><i class="fas fa-bullhorn"></i> Post a New Job</h2>
+      <form action="backend/post-job.php" method="POST">
+        <div class="form-group">
+          <label for="title"><i class="fas fa-briefcase"></i></label>
+          <input type="text" name="title" id="title" placeholder="Job Title" required>
+        </div>
+        <div class="form-group">
+          <label for="description"><i class="fas fa-align-left"></i></label>
+          <textarea name="description" id="description" placeholder="Job Description" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="location"><i class="fas fa-map-marker-alt"></i></label>
+          <input type="text" name="location" id="location" placeholder="Location (e.g., Remote)" required>
+        </div>
+        <div class="form-group">
+          <label for="salary"><i class="fas fa-money-bill-wave"></i></label>
+          <input type="text" name="salary" id="salary" placeholder="Salary Range" required>
+        </div>
+        <button type="submit" class="cta-button big-cta pulse"><i class="fas fa-paper-plane"></i> Post Job ($99)</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+        <p><i class="fas fa-shield-alt"></i> Secure & Encrypted Platform</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:crosslight@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Cross Light. All Rights Reserved. | Secured by Industry Standards
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+  <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+  // Set year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Back to Top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+  // Dark Mode
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const logoImg = document.getElementById('mainLogo');
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      if (logoImg) logoImg.classList.add('invert-logo');
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      if (logoImg) logoImg.classList.remove('invert-logo');
+    }
+  }
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) setDarkMode(true);
+  else setDarkMode(false);
+  darkModeToggle.onclick = function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  };
+</script>
+
+</body>
+</html>

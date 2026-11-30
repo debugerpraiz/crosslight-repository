@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross Light | Jobs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+      --bg-dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --glass-bg: rgba(35,42,54,0.92);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    
+    /* Navigation Highlight */
+    .highlight-nav {
+      background: var(--accent-teal) !important;
+      color: white !important;
+      border-radius: 50px;
+      padding: 10px 15px;
+    }
+    .highlight-nav:hover {
+      background: #008f7a !important;
+    }
+    .nav-links a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* JOBS HERO SECTION */
+    .jobs-hero {
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+    }
+    .jobs-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 40px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* COUNTERS */
+    .counters {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0 3rem 0;
+      flex-wrap: wrap;
+    }
+    .counter-block {
+      background: rgba(255,255,255,0.9);
+      border-radius: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      padding: 1.2rem 2rem;
+      text-align: center;
+      min-width: 120px;
+      transition: transform 0.2s;
+      color: var(--text-dark);
+    }
+    .counter-block i {
+      font-size: 2rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+    }
+    .counter {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: var(--primary-blue);
+      display: block;
+      margin: 10px 0;
+    }
+    .counter-block p {
+      margin: 0.3rem 0 0 0;
+      color: #666;
+    }
+    .counter-block:hover {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.13);
+    }
+    
+    /* SEARCH BAR */
+    .search-bar {
+      width: 80%;
+      max-width: 600px;
+      padding: 15px 20px;
+      border-radius: 30px;
+      border: none;
+      font-size: 1.1rem;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .search-bar:focus {
+      outline: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transform: scale(1.02);
+    }
+    
+    /* JOBS LIST */
+    .jobs-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    .job-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      padding: 1.5rem 2rem;
+      margin: 1.2rem 0;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .job-item.job-animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .job-item:hover {
+      box-shadow: 0 8px 32px rgba(0,198,255,0.13);
+      transform: translateY(-6px) scale(1.03);
+    }
+    .job-item h2 {
+      margin-bottom: 10px;
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .job-item p {
+      margin-bottom: 20px;
+      color: #b0c4d4;
+      font-size: 1.1rem;
+    }
+    
+    /* BUTTON STYLES */
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      transform: translateY(-3px);
+    }
+    .cta-button i {
+      margin-right: 8px;
+    }
+    
+    /* JOBS TIPS SECTION */
+    .jobs-tips {
+      background: #f8f9fa;
+      padding: 40px 20px;
+      text-align: center;
+      margin: 40px 0;
+    }
+    .jobs-tips h3 {
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .jobs-tips h3 i {
+      margin-right: 10px;
+    }
+    .jobs-tips ul {
+      display: inline-block;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto;
+      color: #333;
+      list-style-type: none;
+    }
+    .jobs-tips li {
+      margin-bottom: 15px;
+      padding-left: 25px;
+      position: relative;
+      font-size: 1.1rem;
+      color: #b0c4d4;
+    }
+    .jobs-tips li:before {
+      content: "✓";
+      color: var(--accent-teal);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .jobs-tips a {
+      color: var(--primary-blue);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .jobs-tips a:hover {
+      color: var(--accent-teal);
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.055);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-socials a.social-hover {
+      color: #00c6ff;
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* FLOATING BUTTONS */
+    #backToTop, #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+      display: none;
+    }
+    #darkModeToggle {
+      left: 30px;
+      background: var(--primary-blue);
+    }
+    #backToTop:hover, #darkModeToggle:hover {
+      transform: scale(1.1);
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode .nav-links.active {
+      background: var(--card-bg);
+    }
+    body.dark-mode .jobs-hero {
+      background: linear-gradient(135deg, var(--bg-dark), #1a202c);
+    }
+    body.dark-mode .counter-block {
+      background: rgba(35,42,54,0.9);
+      color: #e0e0e0;
+    }
+    body.dark-mode .counter-block i {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .counter {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .counter-block p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .search-bar {
+      background: #2d2d2d;
+      color: #e0e0e0;
+      border: 1px solid #444;
+    }
+    body.dark-mode .job-item {
+      background: var(--card-bg);
+      color: #e0e0e0;
+    }
+    body.dark-mode .job-item h2 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .job-item p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .jobs-tips {
+      background: var(--card-bg);
+    }
+    body.dark-mode .jobs-tips h3 {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .jobs-tips ul {
+      color: #e0e0e0;
+    }
+    body.dark-mode .jobs-tips li {
+      color: #b0c4d4;
+    }
+    body.dark-mode .cta-button {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+    }
+    body.dark-mode .cta-button:hover {
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+    }
+    body.dark-mode .footer {
+      background: var(--card-bg);
+      color: #e0e0e0;
+    }
+    body.dark-mode .footer-brand p,
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: var(--primary-blue);
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: var(--accent-teal);
+    }
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: var(--primary-blue) !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      /* Jobs Hero */
+      .jobs-hero {
+        min-height: 40vh;
+        padding: 40px 15px;
+      }
+      .jobs-hero h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+      }
+      
+      /* Counters */
+      .counters {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0 2rem 0;
+      }
+      .counter-block {
+        min-width: 180px;
+        width: 80vw;
+      }
+      
+      /* Search Bar */
+      .search-bar {
+        width: 90%;
+        padding: 12px 18px;
+        font-size: 1rem;
+      }
+      
+      /* Jobs List */
+      .jobs-list {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 40px auto;
+        padding: 0 15px;
+      }
+      .job-item {
+        min-height: 160px;
+        padding: 1.2rem 1.5rem;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .footer-contact p {
+        justify-content: center;
+      }
+      
+      /* Floating Buttons */
+      #backToTop,
+      #darkModeToggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 1.2rem;
+      }
+      #backToTop {
+        right: 1.2rem;
+      }
+      #darkModeToggle {
+        left: 1.2rem;
+      }
+      
+      /* Jobs Tips */
+      .jobs-tips {
+        padding: 30px 15px;
+      }
+      .jobs-tips h3 {
+        font-size: 1.5rem;
+      }
+      .jobs-tips li {
+        font-size: 1rem;
+        padding-left: 20px;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .jobs-hero h1 {
+        font-size: 1.8rem;
+      }
+      .counter {
+        font-size: 1.8rem;
+      }
+      .counter-block i {
+        font-size: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .jobs-list {
+        padding: 0 10px;
+      }
+      .job-item {
+        padding: 1rem 1.2rem;
+      }
+      .job-item h2 {
+        font-size: 1.3rem;
+      }
+      .cta-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+    
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus,
+    input:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+ <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html" class="active"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- JOBS SEARCH -->
+  <section class="jobs-hero" data-aos="fade-up">
+    <h1>Find Your Next Opportunity</h1>
+    <div class="counters">
+      <div class="counter-block">
+        <i class="fas fa-briefcase"></i>
+        <span class="counter" data-target="120">0</span>
+        <p>Jobs Posted</p>
+      </div>
+      <div class="counter-block">
+        <i class="fas fa-users"></i>
+        <span class="counter" data-target="45">0</span>
+        <p>Companies</p>
+      </div>
+      <div class="counter-block">
+        <i class="fas fa-globe"></i>
+        <span class="counter" data-target="30">0</span>
+        <p>Countries</p>
+      </div>
+    </div>
+    <input type="text" placeholder="Search Jobs..." class="search-bar" data-aos="fade-down">
+  </section>
+
+  <section class="jobs-list" data-aos="slide-up">
+    <div class="job-item" data-aos="fade-right">
+      <h2>HR Manager</h2>
+      <p>Remote | $90k</p>
+      <a href="job-application.html" class="cta-button"><i class="fas fa-paper-plane"></i> Apply</a>
+    </div>
+    <div class="job-item" data-aos="fade-left">
+      <h2>Talent Specialist</h2>
+      <p>Full-time | $80k</p>
+      <a href="job-application.html" class="cta-button"><i class="fas fa-paper-plane"></i> Apply</a>
+    </div>
+    <!-- Additional job items can be added here -->
+  </section>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- Dark Mode Toggle -->
+  <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+  <section class="jobs-tips">
+    <h3><i class="fas fa-lightbulb"></i> Job Search Tips</h3>
+    <ul>
+      <li><b>Customize</b> your profile for each application.</li>
+      <li><b>Network</b> with recruiters and other professionals.</li>
+      <li><b>Prepare</b> for interviews with our <a href='courses.html'>free training</a>.</li>
+      <li><b>Stay alert</b> for new job postings and set up notifications.</li>
+    </ul>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+  
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  // Animate job cards on scroll
+  const jobItems = document.querySelectorAll('.job-item');
+  const jobObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('job-animate');
+        jobObserver.unobserve(entry.target); // Stop observing once animated
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  jobItems.forEach(item => jobObserver.observe(item));
+
+  // Animated Counters
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = +counter.getAttribute('data-target');
+        let count = 0;
+        const increment = target / 100;
+        const timer = setInterval(() => {
+          count += increment;
+          if (count >= target) {
+            counter.innerText = target;
+            clearInterval(timer);
+          } else {
+            counter.innerText = Math.ceil(count);
+          }
+        }, 20);
+        counterObserver.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  
+  counters.forEach(counter => counterObserver.observe(counter));
+
+  // Back to Top Button
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      backToTop.style.display = 'flex';
+    } else {
+      backToTop.style.display = 'none';
+    }
+  });
+  
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // Dark Mode Toggle
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+  }
+  
+  // Check for saved preference or system preference
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+    setDarkMode(true);
+  } else {
+    setDarkMode(false);
+  }
+  
+  darkModeToggle.addEventListener('click', function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  });
+
+  // Footer Socials Hover Animation
+  document.querySelectorAll('.footer-socials a').forEach(icon => {
+    icon.addEventListener('mouseenter', () => {
+      icon.classList.add('social-hover');
+    });
+    icon.addEventListener('mouseleave', () => {
+      icon.classList.remove('social-hover');
+    });
+  });
+
+  // Search functionality
+  const searchBar = document.querySelector('.search-bar');
+  if (searchBar) {
+    searchBar.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        const searchTerm = this.value.trim().toLowerCase();
+        if (searchTerm) {
+          alert(`Searching for: "${searchTerm}" - In a real app, this would filter job listings`);
+          // In a real app, you would filter the jobItems based on searchTerm
+        }
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

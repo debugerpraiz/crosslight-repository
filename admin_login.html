@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trans Light | Admin Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming - DARK MODE DEFAULT */
+    :root {
+      --primary-blue: #00c6ff;
+      --accent-teal: #00ffcc;
+      --text-dark: #e0e0e0;
+      --text-light: #ffffff;
+      --bg-light: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: #2d3748;
+      --shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    
+    /* Light mode variables - will be applied when light mode is active */
+    .light-mode {
+      --primary-blue: #007BFF;
+      --accent-teal: #00BFA5;
+      --text-dark: #333333;
+      --text-light: #ffffff;
+      --bg-light: #f8f9fa;
+      --card-bg: #ffffff;
+      --border-color: #ddd;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(120deg, var(--bg-light), #1a202c);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+    
+    /* AUTH CONTAINER */
+    .auth-container {
+      display: flex;
+      width: 100%;
+      max-width: 1000px;
+      min-height: 600px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-color);
+    }
+    
+    /* FORMS CONTAINER */
+    .forms-container {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 40px;
+      transition: all 0.6s ease-in-out;
+      background: var(--card-bg);
+    }
+    
+    /* FORM STYLES */
+    .form {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .form h2 {
+      font-size: 2.2rem;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .social-container {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .social {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 198, 255, 0.1);
+      color: var(--primary-blue);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-color);
+    }
+    
+    .social:hover {
+      background: var(--primary-blue);
+      color: #121212;
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+    }
+    
+    .form span {
+      color: #b0c4d4;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    
+    .form-group {
+      width: 100%;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      background: var(--bg-light);
+      color: var(--text-dark);
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(0, 255, 204, 0.2);
+    }
+    
+    .form-group label {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      background: var(--card-bg);
+      padding: 0 5px;
+    }
+    
+    .form-group input:focus ~ label,
+    .form-group input:valid ~ label,
+    .form-group select:focus ~ label,
+    .form-group select:valid ~ label {
+      top: 0;
+      font-size: 0.8rem;
+      color: var(--primary-blue);
+      background: var(--card-bg);
+      padding: 0 5px;
+      transform: translateY(-50%);
+    }
+    
+    .form-group input:focus ~ label,
+    .form-group select:focus ~ label {
+      color: var(--accent-teal);
+    }
+    
+    .form button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--primary-blue));
+      color: #121212;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 198, 255, 0.3);
+      margin-top: 10px;
+    }
+    
+    .form button:hover {
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 198, 255, 0.4);
+    }
+    
+    .login-link {
+      text-align: center;
+      margin-top: 25px;
+      color: #b0c4d4;
+      font-size: 0.9rem;
+    }
+    
+    .login-link a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .login-link a:hover {
+      color: var(--accent-teal);
+      text-decoration: underline;
+    }
+    
+    /* SIDE MESSAGE PANEL */
+    .side-message-panel {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      top: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 40px;
+      background: linear-gradient(135deg, #232a36, #1a202c);
+      color: white;
+      text-align: center;
+      transition: all 0.6s ease-in-out;
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .side-message-panel h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .side-message-panel p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 400px;
+      margin-bottom: 30px;
+      color: #b0c4d4;
+    }
+    
+    .side-message-panel .cta-button {
+      display: inline-block;
+      padding: 12px 30px;
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .side-message-panel .cta-button:hover {
+      background: rgba(0, 255, 204, 0.2);
+      color: var(--accent-teal);
+      border-color: var(--accent-teal);
+      transform: translateY(-3px);
+    }
+    
+    /* PASSWORD STRENGTH INDICATOR */
+    .password-strength {
+      width: 100%;
+      margin-top: 5px;
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+      border-radius: 3px;
+    }
+    
+    .strength-text {
+      font-size: 0.8rem;
+      color: #b0c4d4;
+      margin-top: 5px;
+      text-align: right;
+    }
+    
+    /* TOGGLE PANEL (for login) */
+    .toggle-panel {
+      display: none;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      .auth-container {
+        flex-direction: column;
+        min-height: auto;
+        max-width: 400px;
+      }
+      
+      .forms-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 40px 30px;
+      }
+      
+      .side-message-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 40px 30px;
+        border-radius: 0 0 20px 20px;
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      
+      .side-message-panel h1 {
+        font-size: 2rem;
+      }
+      
+      .side-message-panel p {
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      .auth-container {
+        border-radius: 15px;
+      }
+      
+      .forms-container {
+        padding: 30px 20px;
+      }
+      
+      .side-message-panel {
+        padding: 30px 20px;
+      }
+      
+      .form h2 {
+        font-size: 1.8rem;
+      }
+      
+      .side-message-panel h1 {
+        font-size: 1.8rem;
+      }
+      
+      .form-group input,
+      .form-group select {
+        padding: 12px;
+      }
+    }
+    
+    /* ANIMATION CLASSES */
+    .auth-container.active .forms-container {
+      transform: translateX(100%);
+    }
+    
+    .auth-container.active .side-message-panel {
+      transform: translateX(-100%);
+    }
+    
+    /* ACCESSIBILITY */
+    button:focus,
+    a:focus,
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+    
+    /* ERROR STATE */
+    .error {
+      border-color: #ff4444 !important;
+    }
+    
+    .error-message {
+      color: #ff4444;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      align-self: flex-start;
+    }
+    
+    /* SUCCESS STATE */
+    .success {
+      border-color: #00cc66 !important;
+    }
+    
+    /* LOADING STATE */
+    .loading {
+      position: relative;
+      pointer-events: none;
+    }
+    
+    .loading::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    
+    @keyframes spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+    
+    /* TERMS CHECKBOX */
+    .terms-group {
+      display: flex;
+      align-items: flex-start;
+      margin: 15px 0;
+      width: 100%;
+    }
+    
+    .terms-group input[type="checkbox"] {
+      margin-right: 10px;
+      margin-top: 3px;
+      width: auto;
+    }
+    
+    .terms-group label {
+      font-size: 0.9rem;
+      color: #b0c4d4;
+      line-height: 1.4;
+      position: static;
+      transform: none;
+      background: none;
+      padding: 0;
+      pointer-events: all;
+    }
+    
+    .terms-group a {
+      color: var(--primary-blue);
+      text-decoration: none;
+    }
+    
+    .terms-group a:hover {
+      text-decoration: underline;
+      color: var(--accent-teal);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+<div class="auth-container">
+  
+  <div class="forms-container">
+    
+    <form class="form login-form" action="admin_login_handler.php" method="POST">
+      <h2>Admin Login</h2>
+      <div class="social-container">
+        <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social"><i class="fab fa-google"></i></a>
+        <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <span>Admin access only</span>
+      
+      <div class="form-group">
+        <input type="email" id="loginEmail" name="email" required>
+        <label for="loginEmail">Admin Email</label>
+      </div>
+      
+      <div class="form-group">
+        <input type="password" id="loginPassword" name="password" required>
+        <label for="loginPassword">Admin Password</label>
+      </div>
+      
+      <div class="form-options">
+        <label style="display: flex; align-items: center; gap: 10px; color: #b0c4d4; font-size: 0.9rem;">
+          <input type="checkbox" name="remember" style="width: auto;">
+          Remember me
+        </label>
+        <a href="#" style="color: var(--primary-blue); text-decoration: none; font-size: 0.9rem;">Forgot Password?</a>
+      </div>
+      
+      <button type="submit" id="loginBtn">Login</button>
+      
+      <!-- Success/Error Messages -->
+      <div id="messageContainer" style="margin-top: 20px; display: none;"></div>
+    </form>
+    
+    <p class="login-link">Back to <a href="index.html">Home</a></p>
+  </div>
+  
+    <div class="side-message-panel">
+      <h1>Admin Portal</h1>
+      <p>Secure access to manage announcements, users, and platform settings</p>
+      <ul style="text-align: left; margin: 20px 0; max-width: 400px;">
+        <li style="margin-bottom: 10px; font-size: 1rem; color: #b0c4d4;">✓ Manage announcements</li>
+        <li style="margin-bottom: 10px; font-size: 1rem; color: #b0c4d4;">✓ User administration</li>
+        <li style="margin-bottom: 10px; font-size: 1rem; color: #b0c4d4;">✓ Platform settings</li>
+        <li style="font-size: 1rem; color: #b0c4d4;">✓ Security controls</li>
+      </ul>
+      <p style="color: #b0c4d4;">Authorized personnel only.</p>
+      <a href="index.html" class="cta-button">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+  // Form validation and submission
+  const form = document.querySelector('.login-form');
+  const loginBtn = document.getElementById('loginBtn');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Remove previous errors
+    this.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+    this.querySelectorAll('.error-message').forEach(el => el.remove());
+    
+    let isValid = true;
+    
+    // Validate email
+    const email = document.getElementById('loginEmail');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.value.trim()) {
+      email.classList.add('error');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'error-message';
+      errorMsg.textContent = 'Email is required';
+      email.parentNode.insertBefore(errorMsg, email.nextSibling);
+      isValid = false;
+    } else if (!emailRegex.test(email.value)) {
+      email.classList.add('error');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'error-message';
+      errorMsg.textContent = 'Please enter a valid email address';
+      email.parentNode.insertBefore(errorMsg, email.nextSibling);
+      isValid = false;
+    }
+    
+    // Validate password
+    const password = document.getElementById('loginPassword');
+    if (!password.value.trim()) {
+      password.classList.add('error');
+      const errorMsg = document.createElement('div');
+      errorMsg.className = 'error-message';
+      errorMsg.textContent = 'Password is required';
+      password.parentNode.insertBefore(errorMsg, password.nextSibling);
+      isValid = false;
+    }
+    
+    if (isValid) {
+      // Submit form via AJAX
+      submitForm();
+    }
+  });
+
+  // AJAX form submission
+  function submitForm() {
+    const formData = new FormData();
+    formData.append('email', document.getElementById('loginEmail').value);
+    formData.append('password', document.getElementById('loginPassword').value);
+    formData.append('remember', document.querySelector('input[name="remember"]').checked ? 'on' : 'off');
+
+    // Show loading state
+    loginBtn.textContent = 'Logging In...';
+    loginBtn.classList.add('loading');
+    loginBtn.disabled = true;
+
+    // Clear previous messages
+    const messageContainer = document.getElementById('messageContainer');
+    messageContainer.style.display = 'none';
+    messageContainer.innerHTML = '';
+
+    fetch('admin_login_handler.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      // Reset button
+      loginBtn.textContent = 'Login';
+      loginBtn.classList.remove('loading');
+      loginBtn.disabled = false;
+
+      if (data.success) {
+        // Show success message
+        messageContainer.innerHTML = `
+          <div style="background: rgba(0, 255, 204, 0.1); color: #00ffcc; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid rgba(0, 255, 204, 0.3);">
+            <strong>✓ Login successful!</strong><br>
+            ${data.message}
+          </div>
+        `;
+        messageContainer.style.display = 'block';
+
+        // Redirect to admin dashboard after 2 seconds
+        setTimeout(() => {
+          window.location.href = 'admin-dashboard.html';
+        }, 2000);
+      } else {
+        // Show error message
+        messageContainer.innerHTML = `
+          <div style="background: rgba(255, 68, 68, 0.1); color: #ff4444; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid rgba(255, 68, 68, 0.3);">
+            <strong>✗ Login failed:</strong><br>
+            ${data.message || 'Invalid email or password'}
+          </div>
+        `;
+        messageContainer.style.display = 'block';
+      }
+    })
+    .catch(error => {
+      // Reset button
+      loginBtn.textContent = 'Login';
+      loginBtn.classList.remove('loading');
+      loginBtn.disabled = false;
+
+      // Show error message
+      messageContainer.innerHTML = `
+        <div style="background: rgba(255, 68, 68, 0.1); color: #ff4444; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid rgba(255, 68, 68, 0.3);">
+          <strong>Network error:</strong> Please check your connection and try again.
+        </div>
+      `;
+      messageContainer.style.display = 'block';
+    });
+  }
+
+  // Auto-fill label when input has value (for browser autofill)
+  document.querySelectorAll('.form-group input').forEach(input => {
+    if (input.value) {
+      input.nextElementSibling.style.top = '0';
+      input.nextElementSibling.style.fontSize = '0.8rem';
+      input.nextElementSibling.style.color = 'var(--primary-blue)';
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trans Light | Announcements</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary-blue: #007BFF;
+      --accent-teal: #00BFA5;
+      --text-dark: #333;
+      --text-light: #fff;
+      --bg-light: #f8f9fa;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Smooth scrolling and box-sizing reset */
+    html { scroll-behavior: smooth; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { overflow-x: hidden; background: var(--bg-light); }
+    .page-wrapper { min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* NAVIGATION */
+    .center-nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: var(--text-light);
+      padding: 10px 0;
+      box-shadow: var(--shadow);
+      z-index: 100;
+    }
+    .center-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-blue);
+      transition: color 0.3s, transform 0.3s;
+    }
+    .center-nav a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.1);
+    }
+    .center-nav i { font-size: 1.5rem; }
+    .center-nav span { font-size: 0.8rem; }
+    .nav-links a.active {
+      font-weight: bold;
+      color: var(--accent-teal) !important;
+      border-bottom: 2px solid var(--accent-teal);
+    }
+    
+    /* Mobile Navigation */
+    .nav-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--primary-blue);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 101;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links.active {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background: white;
+      padding: 20px 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+    
+    /* ANNOUNCEMENTS HERO SECTION */
+    .announcements-hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-blue), #0f5bd6);
+      color: white;
+      text-align: center;
+      padding: 40px 0 30px 0;
+      overflow: hidden;
+    }
+    .announcements-hero .hero-bg-animated {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 60% 40%, #00bfa5 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, #007bff 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+      animation: heroBGmove 12s linear infinite alternate;
+    }
+    @keyframes heroBGmove {
+      0% { background-position: 60% 40%, 30% 70%; }
+      100% { background-position: 70% 50%, 40% 80%; }
+    }
+    .announcements-hero .hero-map-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.13;
+      z-index: 1;
+      pointer-events: none;
+      filter: grayscale(1) brightness(1.1) contrast(1.1);
+    }
+    .announcements-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 2rem 1.5rem;
+      border-radius: 1.5rem;
+    }
+    .glass {
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+      backdrop-filter: blur(8px) saturate(1.2);
+      -webkit-backdrop-filter: blur(8px) saturate(1.2);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #232a36;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-img {
+      width: 80px;
+      height: auto;
+      transition: transform 0.3s ease;
+      margin-bottom: 0.5rem;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,123,255,0.08);
+    }
+    .logo-img:hover { transform: scale(1.1) rotate(5deg); }
+    .animated-logo {
+      animation: logoPop 1.2s cubic-bezier(.4,0,.6,1);
+    }
+    @keyframes logoPop {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .announcements-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #007bff;
+      margin-bottom: 0.2rem;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 1.2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .highlight {
+      color: var(--accent-teal);
+      font-weight: 700;
+      background: linear-gradient(90deg, #00bfa5 30%, #007bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* ANNOUNCEMENTS SECTION */
+    .announcements-section {
+      padding: 60px 20px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .announcements-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary-blue);
+    }
+    .announcements-section p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    
+    /* FILTER CONTROLS */
+    .filter-controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: white;
+      border: 2px solid var(--primary-blue);
+      color: var(--primary-blue);
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .filter-btn:hover {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .filter-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+    }
+    
+    /* ANNOUNCEMENTS GRID */
+    .announcements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      padding: 20px 0;
+    }
+    .announcement-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 25px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+      border-left: 5px solid var(--accent-teal);
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .announcement-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .announcement-card.event { border-left-color: #ff6b6b; }
+    .announcement-card.news { border-left-color: #4ecdc4; }
+    .announcement-card.alert { border-left-color: #ff9f43; }
+    .announcement-card.update { border-left-color: #54a0ff; }
+    .announcement-card.opportunity { border-left-color: #5f27cd; }
+    
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+    .announcement-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .announcement-category {
+      background: var(--primary-blue);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .announcement-date {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+    .announcement-content {
+      color: #555;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .announcement-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--primary-blue);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary-blue);
+      color: var(--primary-blue);
+    }
+    .btn-outline:hover {
+      background: var(--primary-blue);
+      color: white;
+    }
+    
+    /* LOADING & EMPTY STATES */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+      color: var(--primary-blue);
+      font-size: 1.2rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+    }
+    .empty-state i {
+      font-size: 4rem;
+      color: #ddd;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    /* FOOTER */
+    .footer {
+      background: var(--primary-blue);
+      color: var(--text-light);
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .footer-brand p {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-contact p {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.9);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 15px;
+    }
+    .footer-socials a {
+      color: var(--text-light);
+      font-size: 1.3rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .footer-socials a:hover {
+      color: var(--accent-teal);
+      transform: scale(1.2) rotate(-8deg);
+    }
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* FLOATING BUTTONS */
+    #backToTop, #darkModeToggle {
+      position: fixed;
+      bottom: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      color: white;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #backToTop {
+      right: 30px;
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+    }
+    #darkModeToggle {
+      left: 30px;
+      background: var(--primary-blue);
+    }
+    #backToTop.show, #backToTop:hover, #darkModeToggle:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+    
+    /* LOGO INVERT FOR DARK MODE */
+    .invert-logo {
+      filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);
+      transition: filter 0.3s;
+    }
+    
+    /* DARK MODE STYLES */
+    body.dark-mode {
+      background: #121212;
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav {
+      background: #181c24;
+      border-bottom: 1px solid #232a36;
+    }
+    body.dark-mode .center-nav a {
+      color: #e0e0e0;
+    }
+    body.dark-mode .center-nav a:hover {
+      color: #00c6ff;
+    }
+    body.dark-mode .nav-links.active {
+      background: #1e1e1e;
+    }
+    body.dark-mode .announcements-hero {
+      background: linear-gradient(135deg, #232a36, #1a202c);
+    }
+    body.dark-mode .announcements-hero .hero-bg-animated {
+      background: radial-gradient(circle at 60% 40%, #00c6ff 0%, transparent 60%),
+                  radial-gradient(circle at 30% 70%, #232a36 0%, transparent 70%);
+    }
+    body.dark-mode .glass {
+      background: rgba(35,42,54,0.92);
+      border: 1px solid rgba(0,198,255,0.13);
+      color: #e0e0e0;
+    }
+    body.dark-mode .announcements-hero h1 {
+      color: #00c6ff;
+    }
+    body.dark-mode .tagline {
+      color: #b0c4d4;
+    }
+    body.dark-mode .highlight {
+      background: linear-gradient(90deg, #00c6ff 30%, #007bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode .announcements-section h2 {
+      color: #00c6ff;
+    }
+    body.dark-mode .announcements-section p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .filter-btn {
+      background: #232a36;
+      border-color: #00c6ff;
+      color: #00c6ff;
+    }
+    body.dark-mode .filter-btn:hover {
+      background: #00c6ff;
+      color: #1e1e1e;
+    }
+    body.dark-mode .filter-btn.active {
+      background: #00c6ff;
+      color: #1e1e1e;
+    }
+    body.dark-mode .announcement-card {
+      background: #232a36;
+      color: #e0e0e0;
+      border-left-color: #00c6ff;
+    }
+    body.dark-mode .announcement-card.event { border-left-color: #ff6b6b; }
+    body.dark-mode .announcement-card.news { border-left-color: #4ecdc4; }
+    body.dark-mode .announcement-card.alert { border-left-color: #ff9f43; }
+    body.dark-mode .announcement-card.update { border-left-color: #54a0ff; }
+    body.dark-mode .announcement-card.opportunity { border-left-color: #5f27cd; }
+    body.dark-mode .announcement-title {
+      color: #e0e0e0;
+    }
+    body.dark-mode .announcement-category {
+      background: #00c6ff;
+      color: #1e1e1e;
+    }
+    body.dark-mode .announcement-date {
+      color: #b0c4d4;
+    }
+    body.dark-mode .announcement-content {
+      color: #b0c4d4;
+    }
+    body.dark-mode .btn-primary {
+      background: #00c6ff;
+      color: #1e1e1e;
+    }
+    body.dark-mode .btn-primary:hover {
+      background: #00a6d6;
+    }
+    body.dark-mode .btn-outline {
+      background: transparent;
+      border-color: #00c6ff;
+      color: #00c6ff;
+    }
+    body.dark-mode .btn-outline:hover {
+      background: #00c6ff;
+      color: #1e1e1e;
+    }
+    body.dark-mode .footer {
+      background: #0d1117;
+      color: #e0e0e0;
+    }
+    body.dark-mode .footer-brand p,
+    body.dark-mode .footer-contact p {
+      color: #b0c4d4;
+    }
+    body.dark-mode .footer-socials a {
+      color: #00c6ff;
+    }
+    body.dark-mode .footer-socials a:hover {
+      color: #00ffcc;
+    }
+    body.dark-mode i,
+    body.dark-mode .fa,
+    body.dark-mode .fab,
+    body.dark-mode .fas {
+      color: #00c6ff !important;
+    }
+    
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 768px) {
+      /* Hamburger Menu */
+      .hamburger { display: block; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      /* Announcements Hero */
+      .announcements-hero {
+        min-height: 50vh;
+        padding: 30px 0 20px 0;
+      }
+      .announcements-content {
+        padding: 1.5rem 1rem 1rem 1rem;
+      }
+      .announcements-hero h1 {
+        font-size: 2rem;
+      }
+      .tagline {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+      
+      /* Announcements Section */
+      .announcements-section {
+        padding: 40px 15px;
+      }
+      .announcements-section h2 {
+        font-size: 2rem;
+      }
+      .announcements-section p {
+        font-size: 1.1rem;
+      }
+      
+      /* Filter Controls */
+      .filter-controls {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      /* Announcements Grid */
+      .announcements-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      /* Footer */
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      .footer-contact p {
+        justify-content: center;
+      }
+      
+      /* Floating Buttons */
+      #backToTop,
+      #darkModeToggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        bottom: 1.2rem;
+      }
+      #backToTop {
+        right: 1.2rem;
+      }
+      #darkModeToggle {
+        left: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .announcements-hero h1 {
+        font-size: 1.8rem;
+      }
+      .logo-img {
+        width: 60px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .announcements-section {
+        padding: 30px 10px;
+      }
+      .announcements-section h2 {
+        font-size: 1.8rem;
+      }
+      .announcement-card {
+        padding: 20px 15px;
+      }
+      .announcement-title {
+        font-size: 1.2rem;
+      }
+    }
+    
+    /* Accessibility: Focus Styles */
+    button:focus,
+    a:focus {
+      outline: 2px solid var(--accent-teal);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- STICKY NAV -->
+  <nav class="center-nav sticky" aria-label="Main Navigation">
+    <div class="nav-container">
+      <!-- Hamburger Toggle -->
+      <button class="hamburger" aria-label="Toggle Menu" tabindex="0">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i><span>About</span></a>
+        <a href="services.html"><i class="fas fa-briefcase"></i><span>Services</span></a>
+        <a href="courses.html"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="jobs.html"><i class="fas fa-search"></i><span>Find Jobs</span></a>
+        <a href="interpreters.html"><i class="fas fa-language"></i><span>Interpreters</span></a>
+        <a href="announcements.html" class="active"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+        <a href="contact.html"><i class="fas fa-envelope"></i><span>Contact</span></a>
+        <a href="signup.html"><i class="fas fa-user-plus"></i><span>Sign Up</span></a>
+        <a href="login.html"><i class="fas fa-lock"></i><span>Login</span></a>
+        <a href="employer-dashboard.html" class="highlight-nav"><i class="fas fa-bullhorn"></i><span>Post a Job</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ANNOUNCEMENTS HERO SECTION -->
+  <section class="announcements-hero">
+    <div class="hero-bg-animated"></div>
+    <img src="worldmap.webp" alt="World Map" class="hero-map-bg" loading="lazy" aria-hidden="true">
+    <div class="announcements-content glass" data-aos="fade-up">
+      <div class="brand">
+<img src="crosslightlogo.png" alt="Cross Light Logo" class="logo-img animated-logo" id="mainLogo" loading="lazy">
+        <h1>Latest <span class="highlight">Announcements</span></h1>
+      </div>
+      <p class="tagline">Stay updated with the latest <span class="highlight">news, events, and opportunities</span> from Cross Light. Your gateway to global HR updates and community happenings.</p>
+    </div>
+  </section>
+
+  <section class="announcements-section">
+    <h2>What's Happening</h2>
+    <p>Find all the latest updates, important announcements, and community news in one place. Filter by category to see what interests you most.</p>
+    
+    <!-- Filter Controls -->
+    <div class="filter-controls">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Event">Events</button>
+      <button class="filter-btn" data-filter="News">News</button>
+      <button class="filter-btn" data-filter="Alert">Alerts</button>
+      <button class="filter-btn" data-filter="Update">Updates</button>
+      <button class="filter-btn" data-filter="Opportunity">Opportunities</button>
+    </div>
+
+    <!-- Announcements Grid -->
+    <div class="announcements-grid" id="announcementsGrid">
+      <!-- Announcements will be loaded here via JavaScript -->
+    </div>
+    
+    <!-- Loading State -->
+    <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+      <i class="fas fa-spinner fa-spin"></i> Loading announcements...
+    </div>
+    
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <i class="fas fa-bullhorn"></i>
+      <h3>No Announcements Yet</h3>
+      <p>Check back soon for updates from our team!</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Cross Light</h3>
+        <p>Global HR & Professional Services Platform</p>
+      </div>
+      <div class="footer-contact">
+        <p><i class="fas fa-envelope"></i> crosslight@gmail.com</p>
+        <p><i class="fas fa-phone"></i> +234 000 000 0000</p>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Cross Light. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <button id="backToTop" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+  <button id="darkModeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+
+</div>
+
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.querySelector('.hamburger');
+  const navLinks = document.querySelector('.nav-links');
+
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+  });
+
+  // Close menu when link clicked (mobile)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      hamburger.querySelector('i').classList.replace('fa-times', 'fa-bars');
+    });
+  });
+
+  // Highlight Active Page
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+
+  // Filter Functionality
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const announcementsGrid = document.getElementById('announcementsGrid');
+  const loadingSpinner = document.getElementById('loadingSpinner');
+  const emptyState = document.getElementById('emptyState');
+
+  let allAnnouncements = [];
+
+  // Load announcements from server
+  async function loadAnnouncements() {
+    loadingSpinner.style.display = 'flex';
+    announcementsGrid.innerHTML = '';
+    emptyState.style.display = 'none';
+
+    try {
+      const response = await fetch('get_announcements.php');
+      const data = await response.json();
+
+      if (data.success) {
+        allAnnouncements = data.announcements;
+        displayAnnouncements(allAnnouncements);
+      } else {
+        throw new Error(data.message || 'Failed to load announcements');
+      }
+    } catch (error) {
+      console.error('Error loading announcements:', error);
+      emptyState.style.display = 'block';
+      const emptyMessage = emptyState.querySelector('p');
+      if (emptyMessage) {
+        emptyMessage.textContent = 'Unable to load announcements. Please try again later.';
+      }
+    } finally {
+      loadingSpinner.style.display = 'none';
+    }
+  }
+
+  // Display announcements
+  function displayAnnouncements(announcements) {
+    announcementsGrid.innerHTML = '';
+    
+    if (announcements.length === 0) {
+      emptyState.style.display = 'block';
+      return;
+    }
+
+    emptyState.style.display = 'none';
+
+    announcements.forEach((announcement, index) => {
+      const card = document.createElement('div');
+      card.className = `announcement-card ${announcement.category.toLowerCase()}`;
+      card.style.animationDelay = `${index * 0.1}s`;
+
+      const date = new Date(announcement.created_at);
+      const formattedDate = date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      card.innerHTML = `
+        <div class="announcement-header">
+          <div>
+            <h3 class="announcement-title">${escapeHtml(announcement.title)}</h3>
+            <span class="announcement-category">${escapeHtml(announcement.category)}</span>
+          </div>
+        </div>
+        <span class="announcement-date">${formattedDate}</span>
+        <div class="announcement-content">${escapeHtml(announcement.message)}</div>
+        <div class="announcement-actions">
+          <button class="btn btn-outline" onclick="copyToClipboard('${escapeHtml(announcement.message)}')">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <a href="mailto:?subject=${encodeURIComponent(announcement.title)}&body=${encodeURIComponent(announcement.message)}" class="btn btn-primary">
+            <i class="fas fa-share"></i> Share
+          </a>
+        </div>
+      `;
+
+      announcementsGrid.appendChild(card);
+    });
+  }
+
+  // Filter announcements
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // Update active button
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      const filter = button.getAttribute('data-filter');
+      
+      if (filter === 'all') {
+        displayAnnouncements(allAnnouncements);
+      } else {
+        const filtered = allAnnouncements.filter(announcement => 
+          announcement.category.toLowerCase() === filter.toLowerCase()
+        );
+        displayAnnouncements(filtered);
+      }
+    });
+  });
+
+  // Utility function to escape HTML
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Copy to clipboard function
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      // Show temporary success message
+      const tempMsg = document.createElement('div');
+      tempMsg.style.position = 'fixed';
+      tempMsg.style.bottom = '20px';
+      tempMsg.style.right = '20px';
+      tempMsg.style.background = '#00c6ff';
+      tempMsg.style.color = '#1e1e1e';
+      tempMsg.style.padding = '10px 20px';
+      tempMsg.style.borderRadius = '5px';
+      tempMsg.style.zIndex = '9999';
+      tempMsg.textContent = 'Copied to clipboard!';
+      document.body.appendChild(tempMsg);
+      
+      setTimeout(() => {
+        tempMsg.remove();
+      }, 2000);
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+    });
+  }
+
+  // Back to Top
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 300);
+  });
+  
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // Dark Mode
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const logoImg = document.getElementById('mainLogo');
+  
+  function setDarkMode(on) {
+    if (on) {
+      body.classList.add('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      if (logoImg) logoImg.classList.add('invert-logo');
+    } else {
+      body.classList.remove('dark-mode');
+      darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      if (logoImg) logoImg.classList.remove('invert-logo');
+    }
+  }
+  
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const darkPref = localStorage.getItem('darkMode');
+  
+  if (darkPref === 'true' || (darkPref === null && prefersDark)) {
+    setDarkMode(true);
+  } else {
+    setDarkMode(false);
+  }
+  
+  darkModeToggle.addEventListener('click', function() {
+    const isDark = !body.classList.contains('dark-mode');
+    setDarkMode(isDark);
+    localStorage.setItem('darkMode', isDark);
+  });
+
+  // Load announcements on page load
+  document.addEventListener('DOMContentLoaded', loadAnnouncements);
+</script>
+
+</body>
+</html>
